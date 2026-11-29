@@ -190,7 +190,7 @@ fe_infantry_tank_organization = {
 		x = 9
 	}
 	initial_trait = {
-		name = fe_infantry_tank_organization_initial_trait
+		name = generic_mio_initial_trait_infantry_tanks_designer
 		limit_to_equipment_type = {
 			armor
 		}
@@ -3528,11 +3528,16 @@ fe_heavy_aircraft_organization = {
 		x = 2
 	}
 	tree_header_text = {
-		text = mio_header_operational_department
-		x = 8
+		text = EQ_MOD_CAT_plane_special_module_electronics_TITLE
+		x = 4
+	}
+	tree_header_text = {
+		text = mio_header_armament_and_ammunition
+		x = 6
 	}
 	initial_trait = {
 		name = fe_heavy_aircraft_organization
+		limit_to_equipment_type = { mio_cat_eq_all_large_plane }
 		equipment_bonus = {
 			air_bombing = 0.05
 			naval_strike_attack = 0.05
@@ -3542,183 +3547,210 @@ fe_heavy_aircraft_organization = {
 		}
 	}
 	trait = {
-		token = generic_mio_trait_reinforced_frames
-		name = generic_mio_trait_reinforced_frames
+		token = fe_mio_heavy_defence
+		name = fe_mio_heavy_defence
 		icon = GFX_generic_mio_trait_icon_defense
 		position = { x=2 y=0 }
-		limit_to_equipment_type = { large_plane_airframe large_plane_maritime_patrol_plane_airframe }
+		limit_to_equipment_type = { mio_cat_eq_all_large_plane transport_plane_equipment }
 		equipment_bonus = {
 			air_defence = 0.05
 		}
 	}
 	trait = {
-		token = generic_mio_trait_standardized_alloys
-		name = generic_mio_trait_standardized_alloys
-		icon = GFX_generic_mio_trait_icon_resources
+		token = fe_mio_heavy_reliability
+		name = fe_mio_heavy_reliability
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=-2 y=2 }
+		relative_position_id = fe_mio_heavy_defence
+		all_parents = { fe_mio_heavy_defence }
+		mutually_exclusive = { fe_mio_heavy_cost }
+		limit_to_equipment_type = { mio_cat_eq_all_large_plane transport_plane_equipment }
+		equipment_bonus = {
+			air_defence = 0.05
+			reliability = 0.05
+		}
+	}
+	trait = {
+		token = fe_mio_heavy_efficiency
+		name = fe_mio_heavy_efficiency
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
 		position = { x=0 y=1 }
-		relative_position_id = generic_mio_trait_reinforced_frames
-		any_parent = { generic_mio_trait_reinforced_frames }
+		relative_position_id = fe_mio_heavy_reliability
+		all_parents = { fe_mio_heavy_reliability }
+		limit_to_equipment_type = { mio_cat_eq_all_large_plane transport_plane_equipment }
 		production_bonus = {
-			production_efficiency_gain_factor = 0.05
+			production_efficiency_gain_factor = 0.1
+		}
+	}
+	trait = {
+		token = fe_mio_heavy_cost
+		name = fe_mio_heavy_cost
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x=1 y=0 }
+		relative_position_id = fe_mio_heavy_reliability
+		all_parents = { fe_mio_heavy_defence }
+		mutually_exclusive = { fe_mio_heavy_reliability }
+		limit_to_equipment_type = { mio_cat_eq_all_large_plane transport_plane_equipment }
+		equipment_bonus = {
+			build_cost_ic = -0.05
+		}
+	}
+	trait = {
+		token = fe_mio_heavy_resources
+		name = fe_mio_heavy_resources
+		icon = GFX_generic_mio_trait_icon_resources
+		position = { x=0 y=3 }
+		relative_position_id = fe_mio_heavy_defence
+		all_parents = { fe_mio_heavy_defence }
+		limit_to_equipment_type = { mio_cat_eq_all_large_plane transport_plane_equipment }
+		equipment_bonus = {
+			air_defence = 0.05
+		}
+		production_bonus = {
 			production_resource_penalty_factor = -0.1
 		}
 	}
 	trait = {
-		token = generic_mio_trait_transport_conversions
-		name = generic_mio_trait_transport_conversions
-		icon = GFX_generic_mio_department_icon_air_transport_production
-		position = { x=-2 y=1 }
-		relative_position_id = generic_mio_trait_standardized_alloys
-		any_parent = { generic_mio_trait_standardized_alloys }
-		limit_to_equipment_type = { transport_plane_equipment }
-		production_bonus = {
-			production_capacity_factor = 0.1
-		}
-	}
-	trait = {
-		token = generic_mio_trait_drop_hammer_alloy_straining
-		name = generic_mio_trait_drop_hammer_alloy_straining
-		icon = GFX_generic_mio_trait_icon_reliability
-		position = { x=0 y=1 }
-		relative_position_id = generic_mio_trait_standardized_alloys
-		any_parent = { generic_mio_trait_standardized_alloys }
-		limit_to_equipment_type = { large_plane_airframe large_plane_maritime_patrol_plane_airframe }
+		token = fe_mio_heavy_speed
+		name = fe_mio_heavy_speed
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x=1 y=1 }
+		relative_position_id = fe_mio_heavy_defence
+		all_parents = { fe_mio_heavy_defence }
 		equipment_bonus = {
-			air_defence = 0.05
-			reliability = 0.05
+			maximum_speed = 0.05
+			air_agility = 0.05
 		}
 	}
 	trait = {
-		token = generic_mio_trait_refined_secondary_aluminium
-		name = generic_mio_trait_refined_secondary_aluminium
-		icon = GFX_generic_mio_trait_icon_resources
-		position = { x=-1 y=2 }
-		relative_position_id = generic_mio_trait_drop_hammer_alloy_straining
-		any_parent = { generic_mio_trait_drop_hammer_alloy_straining }
-		mutually_exclusive = { generic_mio_trait_high_quality_aluminium_alloys }
-		limit_to_equipment_type = { large_plane_airframe large_plane_maritime_patrol_plane_airframe }
-		production_bonus = {
-			production_capacity_factor = 0.05
-			production_resource_need_factor = -0.15
+		token = fe_mio_heavy_range
+		name = fe_mio_heavy_range
+		icon = GFX_generic_mio_trait_icon_air_range
+		position = { x=-1 y=1 }
+		relative_position_id = fe_mio_heavy_resources
+		all_parents = { fe_mio_heavy_resources }
+		mutually_exclusive = { fe_mio_heavy_strategic_attack }
+		limit_to_equipment_type = { mio_cat_eq_all_large_plane transport_plane_equipment }
+		equipment_bonus = {
+			air_range = 0.1
+			air_agility = 0.05
 		}
 	}
 	trait = {
-		token = generic_mio_trait_high_quality_aluminium_alloys
-		name = generic_mio_trait_high_quality_aluminium_alloys
+		token = fe_mio_heavy_strategic_attack
+		name = fe_mio_heavy_strategic_attack
+		icon = GFX_generic_mio_trait_icon_strategic_attack
+		position = { x=1 y=1 }
+		relative_position_id = fe_mio_heavy_resources
+		all_parents = { fe_mio_heavy_resources }
+		mutually_exclusive = { fe_mio_heavy_range }
+		limit_to_equipment_type = { mio_cat_eq_only_strategic_bomber }
+		equipment_bonus = {
+			air_bombing = 0.15
+			maximum_speed = -0.05
+			air_agility = -0.05
+		}
+	}
+	trait = {
+		token = fe_mio_heavy_night_penalty
+		name = fe_mio_heavy_night_penalty
+		icon = GFX_generic_mio_trait_icon_night_penalty
+		position = { x=2 y=0 }
+		relative_position_id = fe_mio_heavy_defence
+		equipment_bonus = {
+			night_penalty = 0.1
+		}
+	}
+	trait = {
+		token = fe_mio_heavy_agility
+		name = fe_mio_heavy_agility
 		icon = GFX_generic_mio_trait_icon_air_agility
-		position = { x=1 y=2 }
-		relative_position_id = generic_mio_trait_drop_hammer_alloy_straining
-		any_parent = { generic_mio_trait_drop_hammer_alloy_straining }
-		mutually_exclusive = { generic_mio_trait_refined_secondary_aluminium }
-		limit_to_equipment_type = { large_plane_airframe large_plane_maritime_patrol_plane_airframe }
+		position = { x=1 y=1 }
+		relative_position_id = fe_mio_heavy_speed
+		all_parents = { fe_mio_heavy_speed fe_mio_heavy_night_penalty }
 		equipment_bonus = {
 			air_agility = 0.05
-			reliability = 0.05
-		}
-	}
-	trait = {
-		token = generic_mio_trait_pressurized_cockpit
-		name = generic_mio_trait_pressurized_cockpit
-		icon = GFX_generic_mio_trait_icon_naval_range
-		position = { x=3 y=1 }
-		relative_position_id = generic_mio_trait_reinforced_frames
-		any_parent = { generic_mio_trait_reinforced_frames generic_mio_trait_extended_rear_fuselage }
-		limit_to_equipment_type = { large_plane_airframe large_plane_maritime_patrol_plane_airframe }
-		equipment_bonus = {
 			air_range = 0.05
 		}
 	}
 	trait = {
-		token = generic_mio_trait_advanced_turbochargers
-		name = generic_mio_trait_advanced_turbochargers
-		icon = GFX_generic_mio_trait_icon_air_agility
-		position = { x=0 y=2 }
-		relative_position_id = generic_mio_trait_pressurized_cockpit
-		any_parent = { generic_mio_trait_pressurized_cockpit }
-		limit_to_equipment_type = { large_plane_airframe large_plane_maritime_patrol_plane_airframe }
-		equipment_bonus = {
-			air_agility = 0.05
-		}
-	}
-	trait = {
-		token = generic_mio_trait_extended_rear_fuselage
-		name = generic_mio_trait_extended_rear_fuselage
-		icon = GFX_generic_mio_trait_icon_strategic_attack
-		position = { x=6 y=0 }
-		relative_position_id = generic_mio_trait_reinforced_frames
-		limit_to_equipment_type = { large_plane_airframe large_plane_maritime_patrol_plane_airframe }
-		equipment_bonus = {
-			air_bombing = 0.05
-			naval_strike_attack = 0.05
-		}
-	}
-	trait = {
-		token = generic_mio_trait_auto_levelled_bombsights
-		name = generic_mio_trait_auto_levelled_bombsights
-		icon = GFX_generic_mio_trait_icon_strategic_attack
-		position = { x=-1 y=1 }
-		relative_position_id = generic_mio_trait_extended_rear_fuselage
-		any_parent = { generic_mio_trait_extended_rear_fuselage }
-		mutually_exclusive = { generic_mio_trait_air_deployed_sonobuoys }
-		limit_to_equipment_type = { large_plane_airframe large_plane_maritime_patrol_plane_airframe }
+		token = fe_mio_heavy_air_bombing
+		name = fe_mio_heavy_air_bombing
+		icon = GFX_generic_mio_department_icon_plane_heavy_combat
+		position = { x=2 y=0 }
+		relative_position_id = fe_mio_heavy_night_penalty
+		limit_to_equipment_type = { mio_cat_eq_all_large_plane }
 		equipment_bonus = {
 			air_bombing = 0.05
 		}
 	}
 	trait = {
-		token = generic_mio_trait_air_deployed_sonobuoys
-		name = generic_mio_trait_air_deployed_sonobuoys
+		token = fe_mio_heavy_detection
+		name = fe_mio_heavy_detection
 		icon = GFX_generic_mio_trait_icon_detection
-		position = { x=1 y=1 }
-		relative_position_id = generic_mio_trait_extended_rear_fuselage
-		any_parent = { generic_mio_trait_extended_rear_fuselage }
-		mutually_exclusive = { generic_mio_trait_auto_levelled_bombsights }
-		limit_to_equipment_type = { large_plane_airframe large_plane_maritime_patrol_plane_airframe }
+		position = { x=0 y=2 }
+		relative_position_id = fe_mio_heavy_air_bombing
+		all_parents = { fe_mio_heavy_air_bombing }
+		limit_to_equipment_type = { mio_cat_eq_all_large_plane }
 		equipment_bonus = {
-			sub_detection = 0.05
 			surface_detection = 0.05
+			sub_detection = 0.05
 		}
 	}
 	trait = {
-		token = generic_mio_trait_cockpit_controlled_remote_gun_turrets
-		name = generic_mio_trait_cockpit_controlled_remote_gun_turrets
-		icon = GFX_generic_mio_trait_icon_anti_air_attack
+		token = fe_mio_heavy_naval_strike_targetting
+		name = fe_mio_light_air_ground_attack
+		icon = GFX_generic_mio_trait_icon_naval_strike_targetting
 		position = { x=1 y=1 }
-		relative_position_id = generic_mio_trait_auto_levelled_bombsights
-		any_parent = { generic_mio_trait_auto_levelled_bombsights generic_mio_trait_air_deployed_sonobuoys }
-		limit_to_equipment_type = { large_plane_airframe large_plane_maritime_patrol_plane_airframe }
-		equipment_bonus = {
-			air_attack = 0.05
-		}
-	}
-	trait = {
-		token = generic_mio_trait_flying_fortress
-		name = generic_mio_trait_flying_fortress
-		icon = GFX_generic_mio_department_icon_plane_general_engine
-		position = { x=-1 y=2 }
-		relative_position_id = generic_mio_trait_cockpit_controlled_remote_gun_turrets
-		any_parent = { generic_mio_trait_cockpit_controlled_remote_gun_turrets }
-		mutually_exclusive = { generic_mio_trait_advanced_instruments }
-		limit_to_equipment_type = { large_plane_airframe large_plane_maritime_patrol_plane_airframe }
-		equipment_bonus = {
-			air_defence = 0.15
-			air_range = 0.15
-			air_agility = -0.05
-			fuel_consumption = 0.05
-		}
-	}
-	trait = {
-		token = generic_mio_trait_advanced_instruments
-		name = generic_mio_trait_advanced_instruments
-		icon = GFX_generic_mio_trait_icon_strategic_attack
-		position = { x=1 y=2 }
-		relative_position_id = generic_mio_trait_cockpit_controlled_remote_gun_turrets
-		any_parent = { generic_mio_trait_cockpit_controlled_remote_gun_turrets }
-		mutually_exclusive = { generic_mio_trait_flying_fortress }
-		limit_to_equipment_type = { large_plane_airframe large_plane_maritime_patrol_plane_airframe }
+		relative_position_id = fe_mio_heavy_agility
+		all_parents = { fe_mio_heavy_agility fe_mio_heavy_detection }
+		limit_to_equipment_type = { mio_cat_eq_all_large_plane mio_cat_eq_all_missile }
 		equipment_bonus = {
 			air_bombing = 0.05
 			naval_strike_targetting = 0.05
+		}
+	}
+	trait = {
+		token = fe_mio_heavy_missle
+		name = fe_mio_heavy_missle
+		icon = GFX_generic_mio_trait_icon_unique
+		position = { x=0 y=1 }
+		relative_position_id = fe_mio_heavy_naval_strike_targetting
+		all_parents = { fe_mio_heavy_naval_strike_targetting }
+		mutually_exclusive = { fe_mio_heavy_missle }
+		limit_to_equipment_type = { mio_cat_eq_all_missile }
+		equipment_bonus = {
+			air_bombing = 0.1
+			naval_strike_attack = 1
+		}
+	}
+	trait = {
+		token = fe_mio_heavy_naval_strike_attack
+		name = fe_mio_heavy_naval_strike_attack
+		icon = GFX_generic_mio_department_icon_plane_maritime_patrol
+		position = { x=1 y=2 }
+		relative_position_id = fe_mio_heavy_detection
+		all_parents = { fe_mio_heavy_detection }
+		mutually_exclusive = { fe_mio_heavy_missle }
+		limit_to_equipment_type = { large_plane_maritime_patrol_plane_airframe }
+		equipment_bonus = {
+			naval_strike_attack = 0.1
+		}
+		production_bonus = {
+			production_capacity_factor = 0.05
+		}
+	}
+	trait = {
+		token = fe_mio_heavy_air_attack
+		name = fe_mio_heavy_air_attack
+		icon = GFX_generic_mio_trait_icon_anti_air_attack
+		position = { x=2 y=0 }
+		relative_position_id = fe_mio_heavy_detection
+		all_parents = { fe_mio_heavy_air_bombing }
+		limit_to_equipment_type = { mio_cat_eq_all_large_plane sam_missile }
+		equipment_bonus = {
+			air_attack = 0.2
+			air_defence = 0.05
 		}
 	}
 }
