@@ -1,5 +1,5 @@
 equipments = {
-	doll_equipment_hg = {
+	doll_equipment_ar = {
 		year = 975
 		is_archetype = yes
 		is_buildable = no
@@ -144,11 +144,12 @@ equipments = {
 			adaptivity_type_slot = doll_basic_field_supply
 		}
 		fuel_consumption = 0
-		maximum_speed = 7
-		build_cost_ic = 0.1
+		maximum_speed = 6
+		build_cost_ic = 0.25
 		reliability = 0.8
-		hardness = 0.05
-		supply_consumption = 0.01
+		armor_value = 5
+		hardness = 0.15
+		supply_consumption = 0.02
 		resources = {
 			steel = 1
 		}
@@ -158,12 +159,12 @@ equipments = {
 			max_strength = 2
 		}
 	}
-	doll_equipment_hg_0 = {
+	doll_equipment_ar_0 = {
 		abbreviation = "dh0"
-		derived_variant_name = doll_equipment_hg_0
+		derived_variant_name = doll_equipment_ar_0
 		visual_level = 0
 		year = 975
-		archetype = doll_equipment_hg
+		archetype = doll_equipment_ar
 		priority = 2000
 		module_slots = inherit
 		upgrades = {
@@ -171,13 +172,13 @@ equipments = {
 			GKT_doll_armor_upgrade
 		}
 	}
-	doll_equipment_hg_1 = {
+	doll_equipment_ar_1 = {
 		abbreviation = "dh1"
-		derived_variant_name = doll_equipment_hg_1
+		derived_variant_name = doll_equipment_ar_1
 		visual_level = 0
 		year = 1001
-		archetype = doll_equipment_hg
-		parent = doll_equipment_hg_0
+		archetype = doll_equipment_ar
+		parent = doll_equipment_ar_0
 		priority = 2000
 		module_slots = {
 			sight_type_slot = {
@@ -280,18 +281,17 @@ equipments = {
 				}
 			}
 		}
-		maximum_speed = 7
-		build_cost_ic = 0.15
+		build_cost_ic = 0.35
 		reliability = 1.0
-		armor_value = 2
+		armor_value = 8
 	}
-	doll_equipment_hg_2 = {
+	doll_equipment_ar_2 = {
 		abbreviation = "dh2"
-		derived_variant_name = doll_equipment_hg_2
+		derived_variant_name = doll_equipment_ar_2
 		visual_level = 0
 		year = 1007
-		archetype = doll_equipment_hg
-		parent = doll_equipment_hg_1
+		archetype = doll_equipment_ar
+		parent = doll_equipment_ar_1
 		priority = 2000
 		module_slots = {
 			sight_type_slot = {
@@ -393,11 +393,10 @@ equipments = {
 				}
 			}
 		}
-		maximum_speed = 7
-		build_cost_ic = 0.25
+		build_cost_ic = 0.45
 		reliability = 1.2
-		hardness = 0.1
-		armor_value = 5
+		armor_value = 10
+		hardness = 0.2
 	}
 	doll_equipment_command_doll = {
 		year = 1918
@@ -416,7 +415,7 @@ equipments = {
 		hardness = 0.15
 		supply_consumption = 0.02
 		resources = {
-			steel = 1
+			steel = 2
 		}
 		lend_lease_cost = 1
 	}
@@ -432,91 +431,86 @@ equipments = {
 }
 duplicate_archetypes = {
 	doll_equipment_rf = {
-		archetype = doll_equipment_hg
+		archetype = doll_equipment_ar
 		type = { armor anti_tank }
 		for_each = {
-			build_cost_ic = { add = 0.6 }
-			maximum_speed = { set = 5 }
-			hardness = { add = 0.05 }
-			supply_consumption = { set = 0.03 }
-		}
-	}
-	doll_equipment_ar = {
-		archetype = doll_equipment_hg
-		type = { armor artillery }
-		for_each = {
-			build_cost_ic = { add = 0.2 }
-			maximum_speed = { set = 6 }
-			armor_value = { add = 5 }
-			hardness = { add = 0.1 }
-			supply_consumption = { set = 0.02 }
-		}
-	}
-	doll_equipment_smg = {
-		archetype = doll_equipment_hg
-		type = { armor anti_air }
-		for_each = {
-			build_cost_ic = { add = 0.3 }
-			armor_value = { add = 5 }
-			hardness = { set = 0.25 }
-			supply_consumption = { set = 0.02 }
-		}
-	}
-	doll_equipment_amphibious = {
-		archetype = doll_equipment_hg
-		type = { armor amphibious }
-		for_each = {
-			maximum_speed = { set = 6 }
-			build_cost_ic = { set = 0.7 }
-			reliability = { set = 1.1 }
-			armor_value = { set = 5 }
-			hardness = { set = 0.15 }
-			supply_consumption = { set = 0.02 }
+			build_cost_ic = { add = 0.35 }
+			maximum_speed = { add = -1 }
+			armor_value = { add = -5 }
+			hardness = { add = -0.1 }
+			supply_consumption = { add = 0.01 }
 		}
 	}
 	doll_equipment_sg = {
-		archetype = doll_equipment_hg
-		type = { armor flame }
+		archetype = doll_equipment_ar
+		type = { armor artillery }
 		for_each = {
-			build_cost_ic = { add = 1.5 }
-			maximum_speed = { set = 5 }
-			armor_value = { add = 13 }
+			build_cost_ic = { add = 1.25 }
+			maximum_speed = { add = -1 }
+			armor_value = { add = 7 }
 			hardness = { set = 0.7 }
-			supply_consumption = { set = 0.04 }
+			supply_consumption = { add = 0.02 }
+		}
+	}
+	doll_equipment_smg = {
+		archetype = doll_equipment_ar
+		type = { armor anti_air }
+		for_each = {
+			build_cost_ic = { add = 0.1 }
+			maximum_speed = { add = 1 }
+			hardness = { set = 0.25 }
 		}
 	}
 	doll_equipment_mg = {
-		archetype = doll_equipment_hg
+		archetype = doll_equipment_ar
 		type = { armor rocket }
 		for_each = {
-			build_cost_ic = { add = 0.3 }
-			maximum_speed = { set = 5 }
-			armor_value = { add = 3 }
-			hardness = { add = 0.15 }
-			supply_consumption = { set = 0.04 }
+			build_cost_ic = { add = 0.1 }
+			maximum_speed = { add = -1 }
+			armor_value = { add = -3 }
+			hardness = { add = 0.05 }
+			supply_consumption = { add = 0.02 }
+		}
+	}
+	doll_equipment_amphibious = {
+		archetype = doll_equipment_ar
+		type = { armor amphibious }
+		for_each = {
+			build_cost_ic = { add = 0.25 }
+			reliability = { add = 0.1 }
+			armor_value = { add = -3 }
+		}
+	}
+	doll_equipment_hg = {
+		archetype = doll_equipment_ar
+		type = { armor flame }
+		for_each = {
+			build_cost_ic = { add = -0.15 }
+			maximum_speed = { add = 1 }
+			armor_value = { set = 0 }
+			hardness = { add = -0.1 }
+			supply_consumption = { add = -0.01 }
 		}
 	}
 	doll_equipment_parachuted = {
-		archetype = doll_equipment_hg
+		archetype = doll_equipment_ar
 		type = { armor anti_air amphibious }
 		for_each = {
-			maximum_speed = { set = 6 }
-			build_cost_ic = { set = 0.6 }
-			reliability = { set = 1.1 }
-			armor_value = { set = 2 }
-			hardness = { set = 0.1 }
-			supply_consumption = { set = 0.02 }
+			build_cost_ic = { add = 0.15 }
+			reliability = { add = 0.1 }
+			armor_value = { add = -6 }
+			hardness = { add = -0.05 }
 		}
 	}
 	doll_equipment_third_generation = {
-		archetype = doll_equipment_hg
-		type = { armor artillery anti_tank }
+		archetype = doll_equipment_ar
+		type = { armor anti_tank rocket }
 		for_each = {
-			maximum_speed = { set = 8 }
-			build_cost_ic = { set = 0.85 }
-			armor_value = { set = 20 }
-			hardness = { set = 0.3 }
-			supply_consumption = { set = 0.03 }
+			maximum_speed = { add = 2 }
+			build_cost_ic = { add = 0.40 }
+			armor_value = { add = 10 }
+			hardness = { add = 0.1 }
+			supply_consumption = { add = 0.01 }
 		}
 	}
 }

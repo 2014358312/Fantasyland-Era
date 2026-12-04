@@ -1,7 +1,3 @@
-# options for map_icon_category:
-# For land units: infantry,armored,other
-# For sea units: ship,transport,uboat
-
 sub_units = {
 	tactical_doll_ar = {
 		sprite = infantry
@@ -13,7 +9,6 @@ sub_units = {
 		group = griffin
 		type = {
 			armor
-			artillery
 		}
 		categories = {
 			category_front_line
@@ -114,6 +109,7 @@ sub_units = {
 		active = no
 		type = {
 			armor
+			flame
 		}
 		group = griffin
 		categories = {
@@ -173,7 +169,6 @@ sub_units = {
 			defence = 0.3
 			movement = 0.3
 		}
-
 		urban = {
 			attack = 0.3
 			defence = 0.3
@@ -237,7 +232,7 @@ sub_units = {
 		active = no
 		type = {
 			armor
-			flame
+			artillery
 		}
 		group = griffin
 		categories = {
@@ -403,19 +398,15 @@ sub_units = {
 		abbreviation = "TDP"
 		sprite = infantry
 		map_icon_category = infantry
-
 		priority = 2
 		ai_priority = 2
 		active = no
-
 		type = {
 			armor
 			anti_air
 			amphibious
 		}
-		
 		group = griffin
-		
 		categories = {
 			category_front_line
 			category_light_infantry
@@ -426,22 +417,16 @@ sub_units = {
 	        category_light_tactical_doll
 			category_GKT_griffin_unit
 		}
-		
 		combat_width = 2
-		
-		#Size Definitions
 		max_strength = 15
 		max_organisation = 60
 		default_morale = 0.4
 		manpower = 100
-
-		#Misc Abilities
 		training_time = 150
 		suppression = 1
 		weight = 0.5
 		air_attack = -1
 		supply_consumption = 0.05
-
 		can_be_parachuted = yes
 		essential = {
 			doll_equipment_parachuted
@@ -462,8 +447,8 @@ sub_units = {
 		group = griffin
 		type = {
 			armor
-			artillery
 			anti_tank
+			rocket
 		}
 		categories = {
 			category_front_line
