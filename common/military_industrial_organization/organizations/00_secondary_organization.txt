@@ -107,3 +107,96 @@ fe_infantry_support_secondary_organization = {
 		}
 	}
 }
+fe_train_convoy_secondary_organization = {
+	include = fe_train_organization
+	allowed = {
+		always = no
+	}
+	equipment_type = { train_equipment railway_gun mio_cat_eq_all_super_heavy_artillery convoy_1 }
+	research_categories = { train_tech tp_tech }
+	tree_header_text = {
+		text = mio_header_mechanical_design
+		x = 1
+	}
+	tree_header_text = {
+		text = mio_header_production
+		x = 5
+	}
+	tree_header_text = {
+		text = mio_header_weapons
+		x = 8
+	}
+	initial_trait = {
+		name = fe_train_convoy_secondary_organization_initial_trait
+		production_bonus = {
+			production_capacity_factor = 0.05
+		}
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+		}
+	}
+	override_trait = {
+		token = fe_mio_train_maximum_speed
+		icon = GFX_generic_mio_trait_icon_naval_speed
+		limit_to_equipment_type = { convoy_1 }
+		equipment_bonus = {
+			naval_speed = 0.2
+			reliability = 0.1
+		}
+	}
+	override_trait = {
+		token = fe_mio_train_build_cost
+		limit_to_equipment_type = { train_equipment_2 convoy_1 }
+	}
+	add_trait = {
+		token = fe_mio_train_convoy_surface_visibility
+		name = fe_mio_train_convoy_surface_visibility
+		icon = GFX_generic_mio_trait_icon_surface_visibility
+		position = { x=-1 y=1 }
+		relative_position_id = fe_mio_train_armor
+		all_parents = { fe_mio_train_armor }
+		limit_to_equipment_type = { convoy_1 }
+		equipment_bonus = {
+			surface_visibility = -0.2
+			max_strength = 0.1
+			max_organisation = 0.1
+		}
+	}
+	override_trait = {
+		token = fe_mio_train_efficiency_gain
+		limit_to_equipment_type = { train_equipment railway_gun mio_cat_eq_all_super_heavy_artillery }
+	}
+	override_trait = {
+		token = fe_mio_train_efficiency_cap
+		limit_to_equipment_type = { train_equipment railway_gun mio_cat_eq_all_super_heavy_artillery }
+	}
+	override_trait = {
+		token = fe_mio_train_production_cost
+		name = fe_mio_train_convoy_production_cost
+		limit_to_equipment_type = { train_equipment convoy_1 }
+	}
+	override_trait = {
+		token = fe_mio_train_reliability
+		position = { x=-1 y=2 }
+	}
+	override_trait = {
+		token = fe_mio_train_attack
+		position = { x=0 y=1 }
+		relative_position_id = fe_mio_train_artillery
+		all_parents = { fe_mio_train_artillery }
+	}
+	add_trait = {
+		token = fe_mio_train_convoy_weapons
+		name = fe_mio_train_convoy_weapons
+		icon = GFX_generic_mio_department_icon_ship_general_offense
+		position = { x=0 y=2 }
+		relative_position_id = fe_mio_train_anti_air
+		all_parents = { fe_mio_train_anti_air }
+		limit_to_equipment_type = { convoy_1 }
+		equipment_bonus = {
+			lg_attack = 1
+			lg_armor_piercing = 1
+			anti_air_attack = 1
+		}
+	}
+}

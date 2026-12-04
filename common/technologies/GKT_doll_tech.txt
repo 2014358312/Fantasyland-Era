@@ -12,7 +12,7 @@ technologies = {
 	@1015 = 20
 	tactical_doll = {
 		enable_equipments = {
-			doll_chassis_hg_0
+			doll_equipment_hg_0
 		}
 		enable_subunits = {
 			tactical_doll_hg
@@ -35,6 +35,11 @@ technologies = {
 		on_research_complete = {
 			hidden_effect = {
 				load_oob = "unlock_tactical_doll"
+				set_technology = {
+					doll_M61_armour_piercing_projectile_no_mg_tech = 1
+					doll_ILMH1_hollow_point_secondary_tech = 1
+					popup = no
+				}
 			}
 			custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
 		}
@@ -77,7 +82,7 @@ technologies = {
 			HQ_tactical_doll_mg
 		}
 		enable_equipments = {
-			doll_chassis_hg_1
+			doll_equipment_hg_1
 		}
 		enable_equipment_modules = {
 			doll_BK_rifled_slug
@@ -101,6 +106,13 @@ technologies = {
 			custom_effect_tooltip = {
 				localization_key = SP_UNLOCK_PROJECT
 				PROJECT = sp_griffin_digi_mind_update
+			}
+			hidden_effect = {
+				set_technology = {
+					doll_1_buckshot_secondary_tech = 1
+					doll_BK_rifled_slug_secondary_tech = 1
+					popup = no
+				}
 			}
 		}
 		path = {
@@ -140,7 +152,7 @@ technologies = {
 	}
 	tactical_doll2 = {
 		enable_equipments = {
-			doll_chassis_hg_2
+			doll_equipment_hg_2
 		}
 		research_cost = 1.5
 		start_year = 1007
@@ -317,6 +329,14 @@ technologies = {
 		tactical_doll_hg = {
 			soft_attack = 0.1
 		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					doll_ILMH2_hollow_point_secondary_tech = 1
+					popup = no
+				}
+			}
+		}
 		path = {
 			leads_to_tech = tactical_equipment_light4
 			research_cost_coeff = 1
@@ -345,6 +365,14 @@ technologies = {
 		}
 		tactical_doll_hg = {
 			soft_attack = 0.1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					doll_ILMH3_hollow_point_secondary_tech = 1
+					popup = no
+				}
+			}
 		}
 		path = {
 			leads_to_tech = tactical_equipment_light5
@@ -379,6 +407,14 @@ technologies = {
 		tactical_doll_hg = {
 			soft_attack = 0.1
 		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					doll_ILMH4_hollow_point_secondary_tech = 1
+					popup = no
+				}
+			}
+		}
 		folder = {
 			name = doll_tech_folder
 			position = { x = 3 y = 11 }
@@ -405,6 +441,14 @@ technologies = {
 		tactical_doll_mg = {
 			ap_attack = 0.1
 			hard_attack = 0.1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					doll_M993_armour_piercing_projectile_no_mg_tech = 1
+					popup = no
+				}
+			}
 		}
 		path = {
 			leads_to_tech = tactical_equipment_light7
@@ -436,6 +480,14 @@ technologies = {
 		tactical_doll_mg = {
 			ap_attack = 0.1
 			hard_attack = 0.1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					doll_Mk169_armour_piercing_projectile_no_mg_tech = 1
+					popup = no
+				}
+			}
 		}
 		path = {
 			leads_to_tech = tactical_equipment_light8
@@ -472,6 +524,14 @@ technologies = {
 			ap_attack = 0.1
 			hard_attack = 0.1
 		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					doll_Mk211_armour_piercing_projectile_no_mg_tech = 1
+					popup = no
+				}
+			}
+		}
 		folder = {
 			name = doll_tech_folder
 			position = { x = 1 y = 11 }
@@ -496,6 +556,14 @@ technologies = {
 		}
 		tactical_doll_mg = {
 			soft_attack = 0.1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					doll_Mk33_sniper_shells_no_mg_tech = 1
+					popup = no
+				}
+			}
 		}
 		path = {
 			leads_to_tech = tactical_equipment_light10
@@ -525,6 +593,14 @@ technologies = {
 		}
 		tactical_doll_mg = {
 			soft_attack = 0.1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					doll_M1022_sniper_shells_no_mg_tech = 1
+					popup = no
+				}
+			}
 		}
 		folder = {
 			name = doll_tech_folder
@@ -571,6 +647,14 @@ technologies = {
 			hard_attack = 0.1
 			ap_attack = 0.1
 		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					doll_FST_rifled_slug_secondary_tech = 1
+					popup = no
+				}
+			}
+		}
 		path = {
 			leads_to_tech = tactical_equipment_heavy1
 			research_cost_coeff = 1
@@ -597,6 +681,14 @@ technologies = {
 		tactical_doll_sg = {
 			hard_attack = 0.1
 			ap_attack = 0.1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					doll_WAD_rifled_slug_secondary_tech = 1
+					popup = no
+				}
+			}
 		}
 		path = {
 			leads_to_tech = tactical_equipment_heavy2
@@ -629,6 +721,14 @@ technologies = {
 			hard_attack = 0.1
 			ap_attack = 0.1
 		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					doll_SABOT_rifled_slug_secondary_tech = 1
+					popup = no
+				}
+			}
+		}
 		folder = {
 			name = doll_tech_folder
 			position = { x = 9 y = 17 }
@@ -650,6 +750,14 @@ technologies = {
 		}
 		tactical_doll_sg = {
 			soft_attack = 0.1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					doll_0_buckshot_secondary_tech = 1
+					popup = no
+				}
+			}
 		}
 		path = {
 			leads_to_tech = tactical_equipment_heavy4
@@ -676,6 +784,14 @@ technologies = {
 		}
 		tactical_doll_sg = {
 			soft_attack = 0.1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					doll_00_buckshot_secondary_tech = 1
+					popup = no
+				}
+			}
 		}
 		path = {
 			leads_to_tech = tactical_equipment_heavy5
@@ -707,6 +823,14 @@ technologies = {
 		tactical_doll_sg = {
 			soft_attack = 0.1
 		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					doll_000_buckshot_secondary_tech = 1
+					popup = no
+				}
+			}
+		}
 		folder = {
 			name = doll_tech_folder
 			position = { x = 11 y = 17 }
@@ -728,6 +852,14 @@ technologies = {
 		}
 		tactical_doll_sg = {
 			soft_attack = 0.05
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					doll_6_birdshot_secondary_tech = 1
+					popup = no
+				}
+			}
 		}
 		path = {
 			leads_to_tech = tactical_equipment_heavy7
@@ -754,6 +886,14 @@ technologies = {
 		}
 		tactical_doll_sg = {
 			soft_attack = 0.05
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					doll_7_birdshot_secondary_tech = 1
+					popup = no
+				}
+			}
 		}
 		folder = {
 			name = doll_tech_folder
@@ -1432,6 +1572,196 @@ technologies = {
 		special_project_specialization = { specialization_griffin }
 		ai_will_do = {
 			factor = 1
+		}
+	}
+	doll_M61_armour_piercing_projectile_no_mg_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_equipment_modules = {
+			doll_M61_armour_piercing_projectile_no_mg
+		}
+	}
+	doll_M993_armour_piercing_projectile_no_mg_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_equipment_modules = {
+			doll_M993_armour_piercing_projectile_no_mg
+		}
+	}
+	doll_Mk169_armour_piercing_projectile_no_mg_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_equipment_modules = {
+			doll_Mk169_armour_piercing_projectile_no_mg
+		}
+	}
+	doll_Mk211_armour_piercing_projectile_no_mg_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_equipment_modules = {
+			doll_Mk211_armour_piercing_projectile_no_mg
+		}
+	}
+	doll_Mk33_sniper_shells_no_mg_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_equipment_modules = {
+			doll_Mk33_sniper_shells_no_mg
+		}
+	}
+	doll_M1022_sniper_shells_no_mg_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_equipment_modules = {
+			doll_M1022_sniper_shells_no_mg
+		}
+	}
+	doll_ILMH1_hollow_point_secondary_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_equipment_modules = {
+			doll_ILMH1_hollow_point_secondary
+		}
+	}
+	doll_ILMH2_hollow_point_secondary_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_equipment_modules = {
+			doll_ILMH2_hollow_point_secondary
+		}
+	}
+	doll_ILMH3_hollow_point_secondary_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_equipment_modules = {
+			doll_ILMH3_hollow_point_secondary
+		}
+	}
+	doll_ILMH4_hollow_point_secondary_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_equipment_modules = {
+			doll_ILMH4_hollow_point_secondary
+		}
+	}
+	doll_1_buckshot_secondary_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_equipment_modules = {
+			doll_1_buckshot_secondary
+		}
+	}
+	doll_0_buckshot_secondary_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_equipment_modules = {
+			doll_0_buckshot_secondary
+		}
+	}
+	doll_00_buckshot_secondary_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_equipment_modules = {
+			doll_00_buckshot_secondary
+		}
+	}
+	doll_6_birdshot_secondary_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_equipment_modules = {
+			doll_6_birdshot_secondary
+		}
+	}
+	doll_7_birdshot_secondary_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_equipment_modules = {
+			doll_7_birdshot_secondary
+		}
+	}
+	doll_BK_rifled_slug_secondary_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_equipment_modules = {
+			doll_BK_rifled_slug_secondary
+		}
+	}
+	doll_FST_rifled_slug_secondary_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_equipment_modules = {
+			doll_FST_rifled_slug_secondary
+		}
+	}
+	doll_WAD_rifled_slug_secondary_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_equipment_modules = {
+			doll_WAD_rifled_slug_secondary
+		}
+	}
+	doll_SABOT_rifled_slug_secondary_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_equipment_modules = {
+			doll_SABOT_rifled_slug_secondary
 		}
 	}
 }
