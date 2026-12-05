@@ -3,7 +3,6 @@ equipment_modules = {
 		abbreviation = "fmj"
 		category = doll_high_velocity
 		sfx = sfx_ui_sd_module_engine
-		forbid_equipment_type_exact_match = { armor anti_air }
 		add_stats = {
 			soft_attack = 9
 			hard_attack = 2
@@ -22,7 +21,6 @@ equipment_modules = {
 		category = doll_high_velocity
 		sfx = sfx_ui_sd_module_engine
 		parent = doll_FMJ_high_velocity
-		forbid_equipment_type_exact_match = { armor anti_air }
 		add_stats = {
 			soft_attack = 11
 			hard_attack = 3
@@ -41,7 +39,6 @@ equipment_modules = {
 		category = doll_high_velocity
 		sfx = sfx_ui_sd_module_engine
 		parent = doll_JSP_high_velocity
-		forbid_equipment_type_exact_match = { armor anti_air }
 		add_stats = {
 			soft_attack = 13
 			hard_attack = 5
@@ -60,7 +57,6 @@ equipment_modules = {
 		category = doll_high_velocity
 		sfx = sfx_ui_sd_module_engine
 		parent = doll_JHP_high_velocity
-		forbid_equipment_type_exact_match = { armor anti_air }
 		add_stats = {
 			soft_attack = 16
 			hard_attack = 7
@@ -165,10 +161,7 @@ equipment_modules = {
 			rocket
 		}
 		forbid_equipment_type_exact_match = armor
-		forbid_equipment_type = {
-			anti_air
-			amphibious
-		}
+		forbid_equipment_type = amphibious
 		add_stats = {
 			soft_attack = 5
 			hard_attack = 13
@@ -192,10 +185,7 @@ equipment_modules = {
 			rocket
 		}
 		forbid_equipment_type_exact_match = armor
-		forbid_equipment_type = {
-			anti_air
-			amphibious
-		}
+		forbid_equipment_type = amphibious
 		add_stats = {
 			soft_attack = 6
 			hard_attack = 15
@@ -220,10 +210,7 @@ equipment_modules = {
 			rocket
 		}
 		forbid_equipment_type_exact_match = armor
-		forbid_equipment_type = {
-			anti_air
-			amphibious
-		}
+		forbid_equipment_type = amphibious
 		add_stats = {
 			soft_attack = 8
 			hard_attack = 15
@@ -248,10 +235,7 @@ equipment_modules = {
 			rocket
 		}
 		forbid_equipment_type_exact_match = armor
-		forbid_equipment_type = {
-			anti_air
-			amphibious
-		}
+		forbid_equipment_type = amphibious
 		add_stats = {
 			soft_attack = 10
 			hard_attack = 20
@@ -316,10 +300,7 @@ equipment_modules = {
 			rocket
 		}
 		forbid_equipment_type_exact_match = armor
-		forbid_equipment_type = {
-			anti_air
-			amphibious
-		}
+		forbid_equipment_type = amphibious
 		add_stats = {
 			soft_attack = 15
 			hard_attack = 8
@@ -344,10 +325,7 @@ equipment_modules = {
 			rocket
 		}
 		forbid_equipment_type_exact_match = armor
-		forbid_equipment_type = {
-			anti_air
-			amphibious
-		}
+		forbid_equipment_type = amphibious
 		add_stats = {
 			soft_attack = 18
 			hard_attack = 9
@@ -375,6 +353,7 @@ equipment_modules = {
 			anti_tank
 			rocket
 			amphibious
+			infantry
 		}
 		add_stats = {
 			soft_attack = 6
@@ -403,6 +382,7 @@ equipment_modules = {
 			anti_tank
 			rocket
 			amphibious
+			infantry
 		}
 		add_stats = {
 			soft_attack = 8
@@ -431,6 +411,7 @@ equipment_modules = {
 			anti_tank
 			rocket
 			amphibious
+			infantry
 		}
 		add_stats = {
 			soft_attack = 10
@@ -459,6 +440,7 @@ equipment_modules = {
 			anti_tank
 			rocket
 			amphibious
+			infantry
 		}
 		add_stats = {
 			soft_attack = 12
@@ -555,6 +537,7 @@ equipment_modules = {
 			anti_air
 			rocket
 			amphibious
+			infantry
 		}
 		add_stats = {
 			soft_attack = 3
@@ -583,6 +566,7 @@ equipment_modules = {
 			anti_air
 			rocket
 			amphibious
+			infantry
 		}
 		add_stats = {
 			soft_attack = 4
@@ -611,6 +595,7 @@ equipment_modules = {
 			anti_air
 			rocket
 			amphibious
+			infantry
 		}
 		add_stats = {
 			soft_attack = 5
@@ -639,6 +624,7 @@ equipment_modules = {
 			anti_air
 			rocket
 			amphibious
+			infantry
 		}
 		add_stats = {
 			soft_attack = 7
@@ -741,6 +727,7 @@ equipment_modules = {
 			anti_air
 			rocket
 			amphibious
+			infantry
 		}
 		add_stats = {
 			soft_attack = 7
@@ -768,6 +755,7 @@ equipment_modules = {
 			anti_air
 			rocket
 			amphibious
+			infantry
 		}
 		add_stats = {
 			soft_attack = 9
@@ -795,6 +783,7 @@ equipment_modules = {
 			anti_air
 			rocket
 			amphibious
+			infantry
 		}
 		add_stats = {
 			soft_attack = 11
@@ -822,6 +811,7 @@ equipment_modules = {
 			anti_air
 			rocket
 			amphibious
+			infantry
 		}
 		add_stats = {
 			soft_attack = 13
@@ -922,7 +912,7 @@ equipment_modules = {
 				fire_control_component
 			}
 		}
-		dismantle_cost_ic  = 5
+		xp_cost = 5
 	}
 	doll_military_modification = {
 		abbreviation = "mlm"
@@ -939,11 +929,16 @@ equipment_modules = {
 			}
 		}
 		add_stats = {
-			build_cost_ic = 0.5
+			build_cost_ic = 0.25
 			breakthrough = 4
 			defense = 4
 		}
-		dismantle_cost_ic  = 5
+		dismantle_cost_ic  = 0.25
+		xp_cost = 5
+		can_convert_from = {
+			module = doll_civilian_use
+			convert_cost_ic = 0.1
+		}
 	}
 	doll_strength_enhancement = {
 		abbreviation = "ste"
@@ -963,10 +958,13 @@ equipment_modules = {
 			max_strength = 1
 			armor_value = 5
 		}
+		xp_cost = 5
+		dismantle_cost_ic  = 0.25
 		build_cost_resources = {
 			steel = 1
 		}
-		dismantle_cost_ic  = 5
+		dismantle_cost_ic  = 0.25
+		xp_cost = 5
 	}
 	doll_stable_design = {
 		abbreviation = "std"
@@ -986,7 +984,12 @@ equipment_modules = {
 			build_cost_ic = 0.25
 			reliability = 0.15
 		}
-		dismantle_cost_ic  = 5
+		dismantle_cost_ic  = 0.25
+		xp_cost = 5
+		can_convert_from = {
+			module = doll_civilian_use
+			convert_cost_ic = 0.1
+		}
 	}
 	doll_lightweight_design = {
 		abbreviation = "lwd"
@@ -996,6 +999,8 @@ equipment_modules = {
 		allow_equipment_type = infantry
 		forbid_equipment_type_exact_match = armor
 		forbid_equipment_type_exact_match_for_category = {
+			doll_generic_modification = { armor anti_air }
+			doll_specific_modification = { armor anti_air }
 			doll_environmental_adaptivity = { armor amphibious }
 			doll_special_adaptivity = { armor amphibious }
 		}
@@ -1004,13 +1009,14 @@ equipment_modules = {
 			artillery
 			rocket
 		}
+		dismantle_cost_ic  = 0.25
+		xp_cost = 5
 		multiply_stats = {
 			build_cost_ic = -0.1
 		}
 		build_cost_resources = {
 			aluminium = 1
 		}
-		dismantle_cost_ic  = 5
 	}
 	doll_third_generation = {
 		abbreviation = "tgd"
@@ -1039,7 +1045,17 @@ equipment_modules = {
 			bulletproof_exo_type_slot = {
 				doll_IOP_defence
 			}
-			special_type_slot = {
+			special_type_slot_1 = {
+				doll_IOP_RO
+				doll_IOP_accelerating_coil
+				doll_IOP_shield
+			}
+			special_type_slot_2 = {
+				doll_IOP_RO
+				doll_IOP_accelerating_coil
+				doll_IOP_shield
+			}
+			special_type_slot_3 = {
 				doll_IOP_RO
 				doll_IOP_accelerating_coil
 				doll_IOP_shield
@@ -1061,11 +1077,12 @@ equipment_modules = {
 				fire_control_component
 			}
 		}
+		dismantle_cost_ic  = 0.5
+		xp_cost = 10
 		multiply_stats = {
 			reliability = 0.2
 			max_strength = 0.2
 		}
-		dismantle_cost_ic  = 5
 	}
 	doll_basic_field_supply = {
 		abbreviation = "bfs"
@@ -1074,7 +1091,7 @@ equipment_modules = {
 		add_stats = {
 			supply_consumption = -0.01
 		}
-		dismantle_cost_ic  = 5
+		xp_cost = 5
 	}
 	doll_thermostatic_system = {
 		abbreviation = "tss"
@@ -1086,7 +1103,8 @@ equipment_modules = {
 			acclimatization_hot_climate_gain_factor = 0.05
 			reliability = 0.05
 		}
-		dismantle_cost_ic  = 5
+		dismantle_cost_ic  = 0.25
+		xp_cost = 5
 	}
 	doll_surface_waterproofing = {
 		abbreviation = "swp"
@@ -1101,13 +1119,14 @@ equipment_modules = {
 			rocket
 			flame
 		}
+		dismantle_cost_ic  = 0.25
+		xp_cost = 5
 		multiply_stats = {
 			max_strength = 0.25
 		}
 		build_cost_resources = {
 			steel = 1
 		}
-		dismantle_cost_ic  = 5
 	}
 	doll_IOP_X1_exo = {
 		abbreviation = "xoe"
@@ -1223,11 +1242,11 @@ equipment_modules = {
 		abbreviation = "toe"
 		category = doll_t_exo
 		sfx = sfx_ui_sd_module_turret
-		forbid_equipment_type_exact_match = { armor anti_tank }
+		forbid_equipment_type_exact_match = armor
 		forbid_equipment_type_exact_match_for_category = {
-			doll_generic_modification = armor
-			doll_specific_modification = armor
-			doll_advanced_modification = armor
+			doll_generic_modification = { armor anti_tank }
+			doll_specific_modification = { armor anti_tank }
+			doll_advanced_modification = { armor anti_tank }
 			doll_environmental_adaptivity = { armor rocket }
 			doll_special_adaptivity = { armor rocket }
 		}
@@ -1256,11 +1275,11 @@ equipment_modules = {
 		parent = doll_IOP_T1_exo
 		category = doll_t_exo
 		sfx = sfx_ui_sd_module_turret
-		forbid_equipment_type_exact_match = { armor anti_tank }
+		forbid_equipment_type_exact_match = armor
 		forbid_equipment_type_exact_match_for_category = {
-			doll_generic_modification = armor
-			doll_specific_modification = armor
-			doll_advanced_modification = armor
+			doll_generic_modification = { armor anti_tank }
+			doll_specific_modification = { armor anti_tank }
+			doll_advanced_modification = { armor anti_tank }
 			doll_environmental_adaptivity = { armor rocket }
 			doll_special_adaptivity = { armor rocket }
 		}
@@ -1289,11 +1308,11 @@ equipment_modules = {
 		parent = doll_IOP_T2_exo
 		category = doll_t_exo
 		sfx = sfx_ui_sd_module_turret
-		forbid_equipment_type_exact_match = { armor anti_tank }
+		forbid_equipment_type_exact_match = armor
 		forbid_equipment_type_exact_match_for_category = {
-			doll_generic_modification = armor
-			doll_specific_modification = armor
-			doll_advanced_modification = armor
+			doll_generic_modification = { armor anti_tank }
+			doll_specific_modification = { armor anti_tank }
+			doll_advanced_modification = { armor anti_tank }
 			doll_environmental_adaptivity = { armor rocket }
 			doll_special_adaptivity = { armor rocket }
 		}
@@ -1322,11 +1341,11 @@ equipment_modules = {
 		parent = doll_IOP_T3_exo
 		category = doll_t_exo
 		sfx = sfx_ui_sd_module_turret
-		forbid_equipment_type_exact_match = { armor anti_tank }
+		forbid_equipment_type_exact_match = armor
 		forbid_equipment_type_exact_match_for_category = {
-			doll_generic_modification = armor
-			doll_specific_modification = armor
-			doll_advanced_modification = armor
+			doll_generic_modification = { armor anti_tank }
+			doll_specific_modification = { armor anti_tank }
+			doll_advanced_modification = { armor anti_tank }
 			doll_environmental_adaptivity = { armor rocket }
 			doll_special_adaptivity = { armor rocket }
 		}
@@ -1701,6 +1720,7 @@ equipment_modules = {
 			anti_air
 			rocket
 			amphibious
+			infantry
 		}
 		add_stats = {
 			soft_attack = 11
@@ -1728,6 +1748,7 @@ equipment_modules = {
 			anti_air
 			rocket
 			amphibious
+			infantry
 		}
 		add_stats = {
 			soft_attack = 14
@@ -1807,10 +1828,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_engine
 		allow_equipment_type = rocket
 		forbid_equipment_type_exact_match = armor
-		forbid_equipment_type = {
-			anti_air
-			amphibious
-		}
+		forbid_equipment_type = amphibious
 		add_stats = {
 			soft_attack = 12
 			hard_attack = 22
@@ -1834,10 +1852,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_engine
 		allow_equipment_type = rocket
 		forbid_equipment_type_exact_match = armor
-		forbid_equipment_type = {
-			anti_air
-			amphibious
-		}
+		forbid_equipment_type = amphibious
 		add_stats = {
 			soft_attack = 14
 			hard_attack = 24
@@ -1861,6 +1876,7 @@ equipment_modules = {
 		forbid_equipment_type_exact_match = { armor anti_tank }
 		forbid_equipment_type_exact_match_for_category = {
 			doll_generic_modification = { armor rocket }
+			doll_specific_modification = { armor rocket }
 			doll_advanced_modification = { armor rocket }
 		}
 		forbid_equipment_type = {
@@ -1887,6 +1903,7 @@ equipment_modules = {
 		forbid_equipment_type_exact_match = { armor anti_tank }
 		forbid_equipment_type_exact_match_for_category = {
 			doll_generic_modification = { armor rocket }
+			doll_specific_modification = { armor rocket }
 			doll_advanced_modification = { armor rocket }
 		}
 		forbid_equipment_type = {
@@ -1913,6 +1930,7 @@ equipment_modules = {
 		forbid_equipment_type_exact_match = { armor anti_tank }
 		forbid_equipment_type_exact_match_for_category = {
 			doll_generic_modification = { armor rocket }
+			doll_specific_modification = { armor rocket }
 			doll_advanced_modification = { armor rocket }
 		}
 		forbid_equipment_type = {
@@ -1938,6 +1956,7 @@ equipment_modules = {
 		forbid_equipment_type_exact_match = { armor anti_tank }
 		forbid_equipment_type_exact_match_for_category = {
 			doll_generic_modification = { armor rocket }
+			doll_specific_modification = { armor rocket }
 			doll_advanced_modification = { armor rocket }
 		}
 		forbid_equipment_type = {
@@ -1963,8 +1982,10 @@ equipment_modules = {
 		forbid_equipment_type_exact_match = armor
 		forbid_equipment_type_exact_match_for_category = {
 			doll_generic_modification = { armor anti_tank }
+			doll_specific_modification = { armor anti_tank }
 			doll_advanced_modification = { armor anti_tank }
 			doll_environmental_adaptivity = { armor rocket }
+			doll_special_adaptivity = { armor rocket }
 		}
 		forbid_equipment_type = {
 			anti_air
@@ -1995,8 +2016,10 @@ equipment_modules = {
 		forbid_equipment_type_exact_match = armor
 		forbid_equipment_type_exact_match_for_category = {
 			doll_generic_modification = { armor anti_tank }
+			doll_specific_modification = { armor anti_tank }
 			doll_advanced_modification = { armor anti_tank }
 			doll_environmental_adaptivity = { armor rocket }
+			doll_special_adaptivity = { armor rocket }
 		}
 		forbid_equipment_type = {
 			anti_air
@@ -2030,8 +2053,10 @@ equipment_modules = {
 		forbid_equipment_type_exact_match = armor
 		forbid_equipment_type_exact_match_for_category = {
 			doll_generic_modification = { armor anti_tank }
+			doll_specific_modification = { armor anti_tank }
 			doll_advanced_modification = { armor anti_tank }
 			doll_environmental_adaptivity = { armor rocket }
+			doll_special_adaptivity = { armor rocket }
 		}
 		forbid_equipment_type = {
 			anti_air
