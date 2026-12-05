@@ -291,6 +291,189 @@ equipments = {
 		priority = 2000
 		module_slots = inherit
 	}
+	equipment_tactical_mecha = {
+		year = 1939
+		is_archetype = yes
+		is_buildable = no
+		picture = archetype_equipment_main_battle_tanks
+		type = armor
+		group_by = archetype
+		interface_category = interface_category_land
+		priority = 2000
+		module_slots = {
+			heavy_weapon_type_slot = {
+				required = no
+				allowed_module_categories = {
+					category_heavy_weapons
+				}
+			}
+			light_weapon_type_slot_1 = {
+				required = no
+				allowed_module_categories = {
+					category_light_weapons
+				}
+			}
+			light_weapon_type_slot_2 = light_weapon_type_slot_1
+			defence_type_slot = {
+				required = yes
+				allowed_module_categories = {
+					category_defense_components
+				}
+			}
+			special_type_slot_1 = {
+				required = no
+				allowed_module_categories = {
+					category_function_components
+					category_tank_chip
+				}
+			}
+			special_type_slot_2 = special_type_slot_1
+			special_type_slot_3 = special_type_slot_1
+			special_type_slot_4 = special_type_slot_1
+		}
+		module_count_limit = {
+			category = category_function_components
+			count < 3
+		}
+		module_count_limit = {
+			category = category_tank_chip
+			count < 3
+		}
+		default_modules = {
+			heavy_weapon_type_slot_1 = empty
+			heavy_weapon_type_slot_2 = empty
+			light_weapon_type_slot = empty
+			defence_type_slot = empty
+		}
+		fuel_consumption = 2
+		maximum_speed = 9
+		soft_attack = 25
+		hard_attack = 20
+		ap_attack = 60
+		hardness = 0.8
+		breakthrough = 31
+		defense = 5
+		build_cost_ic = 8
+		reliability = 0.95
+		armor_value = 30
+		resources = {
+			steel = 1
+			tungsten = 1
+			chromium = 1
+		}
+		lend_lease_cost = 1
+		manpower = 10
+	}
+	equipment_tactical_mecha_0 = {
+		abbreviation = "tm0"
+		derived_variant_name = equipment_tactical_mecha_0
+		visual_level = 0
+		year = 1943
+		archetype = equipment_tactical_mecha
+		priority = 2000
+		module_slots = inherit
+		upgrades = {
+			GKT_mobile_armor_speed_upgrade
+			GKT_mobile_armor_armor_upgrade
+		}
+	}
+	equipment_tactical_mecha_1 = {
+		abbreviation = "tm1"
+		derived_variant_name = equipment_tactical_mecha_1
+		visual_level = 0
+		year = 1946
+		archetype = equipment_tactical_mecha
+		parent = equipment_tactical_mecha_0
+		priority = 2000
+		module_slots = inherit
+		maximum_speed = 10.0
+		reliability = 1.15
+		soft_attack = 35
+		hard_attack = 25
+		ap_attack = 90
+		hardness = 0.8
+		armor_value = 35
+		breakthrough = 35
+		defense = 5
+		build_cost_ic = 10
+		resources = {
+			steel = 2
+			tungsten = 1
+			chromium = 1
+		}
+	}
+	GKT_EMO_equipment = {
+		year = 1936
+		is_archetype = yes
+		picture = archetype_artillery_equipment
+		type = armor
+		group_by = archetype
+		interface_category = interface_category_land
+		max_military_factories = 5
+		reliability = 0.8
+		defense = 12
+		breakthrough = 50
+		hardness = 0.8
+		armor_value = 180
+		soft_attack = 42
+		hard_attack = 55
+		ap_attack = 200
+		air_attack = 20
+		fuel_consumption = 14
+		maximum_speed = 10
+		recon = 10
+		additional_collateral_damage = 450
+		lend_lease_cost = 30
+		build_cost_ic = 800
+		resources = {
+			steel = 5
+			tungsten = 2
+			chromium = 1
+		}
+		manpower = 100
+	}
+	GKT_EMO_equipment_0 = {
+		year = 1936
+		archetype = GKT_EMO_equipment
+		priority = 50
+		module_slots = inherit
+		visual_level = 0
+	}
+	IOP_gustaf_equipment = {
+		year = 1936
+		is_archetype = yes
+		picture = archetype_artillery_equipment
+		type = {
+			artillery
+			infantry
+		}
+		group_by = archetype
+		interface_category = interface_category_land
+		max_military_factories = 5
+		reliability = 0.8
+		defense = 15
+		breakthrough = 15
+		hardness = 0.1
+		armor_value = 40
+		soft_attack = 45
+		hard_attack = 30
+		ap_attack = 80
+		air_attack = 0
+		additional_collateral_damage = 450
+		lend_lease_cost = 15
+		build_cost_ic = 100
+		resources = {
+			steel = 3
+			tungsten = 1
+		}
+	}
+	IOP_gustaf_equipment_0 = {
+		year = 1936
+		archetype = IOP_gustaf_equipment
+		priority = 50
+		module_slots = inherit
+		visual_level = 0
+	}
 }
 duplicate_archetypes = {
 	doll_equipment_rf = {
