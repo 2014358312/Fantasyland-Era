@@ -1,0 +1,81 @@
+# 托里斯汀王室决议（空悬的王座解锁）
+#!localisation:localisation\simp_chinese\00_FE_country_TOR_l_simp_chinese.yml
+
+TOR_royal_decisions = {
+
+	TOR_decision_court_audience = {
+		icon = generic_political_actions
+		available = {
+			political_power > 25
+		}
+
+		fire_only_once = no
+
+		cost = 25
+
+		complete_effect = {
+			add_to_variable = { TOR_crown_power = 2 }
+			add_stability = 0.01
+		}
+
+		remove_effect = {
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	TOR_decision_silence_rumors = {
+		icon = generic_political_discourse
+
+		available = {
+			political_power > 50
+		}
+
+		fire_only_once = no
+
+		cost = 50
+
+		days_remove = 60
+
+		complete_effect = {
+			add_to_variable = { TOR_plot = -5 }
+		}
+
+		remove_effect = {
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	TOR_decision_commoners_support = {
+		icon = generic_political_rally
+
+		available = {
+			political_power > 25
+		}
+
+		fire_only_once = no
+
+		cost = 25
+
+		days_remove = 90
+
+		complete_effect = {
+			add_timed_idea = {
+				idea = TOR_commoners_support_idea
+				days = 180
+			}
+		}
+
+		remove_effect = {
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

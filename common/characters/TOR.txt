@@ -1,9 +1,9 @@
 characters = {
-	TOR_Henrietta_De_Torlistine = {
-		name = Henrietta_De_Torlistine
+	TOR_Vacant_throne= {
+		name = Vacant_throne
 		portraits = {
 			civilian = {
-				large = "gfx/characters/character/leaders/TOR/TOR_Henrietta_De_Torlistine.dds"
+				large = "gfx/characters/character/leaders/General/parliament.dds"
 			}
 		}
 		country_leader = {
@@ -11,6 +11,313 @@ characters = {
 			traits = {  }
 			expire = "1965.1.1.1"
 			id = -1
+		}
+	}
+
+	TOR_Henrietta_De_Torlistine = {
+		name = Henrietta_De_Torlistine
+		portraits = {
+			civilian = {
+				large = "gfx/characters/character/leaders/TOR/TOR_Henrietta_De_Torlistine.dds"
+			}
+		}
+	}
+	
+	TOR_Mazarin = {
+		name = Mazarin
+		portraits = {
+			civilian = {
+				large = "gfx/characters/character/leaders/TOR/TOR_Mazarin.dds"
+				small = GFX_idea_advisor_TOR_Mazarin
+			}
+		}
+		advisor = {
+			slot = head_of_government_character
+			idea_token = TOR_Mazarin_head_of_government_character
+			available = {
+				no_head_of_gov_trigger = yes
+			}
+			traits = {
+				TOR_de_facto_chancellor
+			}
+		}
+	}
+	TOR_Louise_Francoise_Le_Blanc_de_La_Valliere = {
+		name = Louise_Francoise_Le_Blanc_de_La_Valliere
+		portraits = {
+			civilian = {
+				large = "gfx/characters/character/leaders/TOR/TOR_Louise_Francoise_Le_Blanc_de_La_Valliere.dds"
+				small = GFX_idea_advisor_TOR_Louise_Francoise_Le_Blanc_de_La_Valliere
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TOR_Louise_Francoise_Le_Blanc_de_La_Valliere
+			desc = TOR_Louise_Francoise_Le_Blanc_de_La_Valliere_desc
+			allowed = {
+				original_tag = TOR
+			}
+			traits = {
+				TOR_void_guardian
+			}
+		}
+	}
+	TOR_Hiraga_Saito = {
+		name = Hiraga_Saito
+		portraits = {
+			civilian = {
+				large = "gfx/characters/character/leaders/TOR/TOR_Hiraga_Saito.dds"
+				small = GFX_idea_advisor_TOR_Hiraga_Saito
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TOR_Hiraga_Saito
+			allowed = {
+				original_tag = TOR
+			}
+			traits = {
+				TOR_gandalfr_knight
+			}
+		}
+	}
+	TOR_Siesta = {
+		name = Siesta
+		portraits = {
+			civilian = {
+				large = "gfx/characters/character/leaders/TOR/TOR_Siesta.dds"
+			}
+		}
+	}
+	TOR_Kirche_Augusta_Frederica_von_Anhalt_Zerbst = {
+		name = Kirche_Augusta_Frederica_von_Anhalt_Zerbst
+		portraits = {
+			civilian = {
+				large = "gfx/characters/character/leaders/TOR/TOR_Kirche_Augusta_Frederica_von_Anhalt_Zerbst.dds"
+				small = GFX_idea_advisor_TOR_Kirche_Augusta_Frederica_von_Anhalt_Zerbst
+			}
+			army = {
+				large = "gfx/characters/character/leaders/TOR/TOR_Kirche_Augusta_Frederica_von_Anhalt_Zerbst.dds"
+				small = GFX_idea_advisor_TOR_Kirche_Augusta_Frederica_von_Anhalt_Zerbst
+			}
+		}
+		corps_commander = {
+			traits = {
+				TOR_fire_charge
+			}
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TOR_Kirche_Augusta_Frederica_von_Anhalt_Zerbst
+			desc = TOR_Kirche_Augusta_Frederica_von_Anhalt_desc
+			allowed = {
+				original_tag = TOR
+			}
+			traits = {
+				TOR_military_liaison
+			}
+		}
+	}
+	TOR_Cattleya_Yvette_la_Baume_le_Blanc_de_la_Fontaine = {
+		name = Cattleya_Yvette_la_Baume_le_Blanc_de_la_Fontaine
+		portraits = {
+			civilian = {
+				large = "gfx/characters/character/leaders/TOR/TOR_Cattleya_Yvette_la_Baume_le_Blanc_de_la_Fontaine.dds"
+				small = GFX_idea_advisor_TOR_Cattleya_Yvette_la_Baume_le_Blanc_de_la_Fontaine
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TOR_Cattleya_Yvette_la_Baume_le_Blanc_de_la_Fontaine
+			desc = TOR_Cattleya_Yvette_la_Baume_le_Blanc_de_la_Fontaine_desc
+			allowed = {
+				original_tag = TOR
+			}
+			traits = {
+				TOR_reclusive_sage
+			}
+		}
+	}
+	TOR_Tabitha = {
+		name = Tabitha
+		portraits = {
+			civilian = {
+				large = "gfx/characters/character/leaders/TOR/TOR_Tabitha.dds"
+				small = GFX_idea_advisor_TOR_Tabitha
+			}
+			army = {
+				large = "gfx/characters/character/leaders/TOR/TOR_Tabitha.dds"
+				small = GFX_idea_advisor_TOR_Tabitha
+			}
+		}
+		corps_commander = {
+			traits = {
+				TOR_snow_wind
+			}
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = TOR_Tabitha
+			allowed = {
+				original_tag = TOR
+			}
+			traits = {
+				TOR_snow_wind_chief
+			}
+		}
+	}
+	TOR_Montmorency_Margarita_la_Fere_de_Montmorency = {
+		name = Montmorency_Margarita_la_Fere_de_Montmorency
+		portraits = {
+			civilian = {
+				large = "gfx/characters/character/leaders/TOR/TOR_Montmorency_Margarita_la_Fere_de_Montmorency.dds"
+				small = GFX_idea_advisor_TOR_Montmorency_Margarita_la_Fere_de_Montmorency
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = TOR_Montmorency_Margarita_la_Fere_de_Montmorency
+			desc = TOR_Montmorency_Margarita_la_Fere_de_Montmorency_desc
+			allowed = {
+				original_tag = TOR
+			}
+			traits = {
+				TOR_perfume_theorist
+			}
+		}
+	}
+	TOR_Guiche_de_Grammont = {
+		name = Guiche_de_Grammont
+		portraits = {
+			civilian = {
+				large = "gfx/characters/character/leaders/TOR/TOR_Guiche_de_Grammont.dds"
+			}
+			army = {
+				large = "gfx/characters/character/leaders/TOR/TOR_Guiche_de_Grammont.dds"
+			}
+		}
+		corps_commander = {
+			traits = {
+				TOR_rock_wall
+			}
+			skill = 2
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	TOR_Giulio_Cesare = {
+		name = Giulio_Cesare
+		portraits = {
+			civilian = {
+				large = "gfx/characters/character/leaders/TOR/TOR_Giulio_Cesare.dds"
+				small = GFX_idea_advisor_TOR_Giulio_Cesare
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TOR_Giulio_Cesare
+			allowed = {
+				original_tag = TOR
+			}
+			traits = {
+				TOR_romalia_mediator
+			}
+		}
+	}
+	TOR_Eleanor_Albertine_le_Blanc_de_la_Blois_de_la_Valliere = {
+		name = Eleanor_Albertine_le_Blanc_de_la_Blois_de_la_Valliere
+		portraits = {
+			civilian = {
+				large = "gfx/characters/character/leaders/TOR/TOR_Eleanor_Albertine_le_Blanc_de_la_Blois_de_la_Valliere.dds"
+				small = GFX_idea_advisor_TOR_Eleanor_Albertine_le_Blanc_de_la_Blois_de_la_Valliere
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TOR_Eleanor_Albertine_le_Blanc_de_la_Blois_de_la_Valliere
+			desc = TOR_Eleanor_Albertine_le_Blanc_de_la_Blois_de_la_Valliere_desc
+			allowed = {
+				original_tag = TOR
+			}
+			traits = {
+				TOR_royal_academy_director
+			}
+		}
+	}
+	TOR_Agnes_Chevalier_du_Milan = {
+		name = Agnes_Chevalier_du_Milan
+		portraits = {
+			civilian = {
+				large = "gfx/characters/character/leaders/TOR/TOR_Agnes_Chevalier_du_Milan.dds"
+				small = GFX_idea_advisor_TOR_Agnes_Chevalier_du_Milan
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TOR_Agnes_Chevalier_du_Milan
+			desc = TOR_Agnes_Chevalier_du_Milan_desc
+			allowed = {
+				original_tag = TOR
+			}
+			traits = {
+				TOR_musketeer_captain
+			}
+		}
+	}
+	TOR_Tiffania_Westwood = {
+		name = Tiffania_Westwood
+		portraits = {
+			civilian = {
+				large = "gfx/characters/character/leaders/TOR/TOR_Tiffania_Westwood.dds"
+				small = GFX_idea_advisor_TOR_Tiffania_Westwood
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TOR_Tiffania_Westwood
+			allowed = {
+				original_tag = TOR
+			}
+			available = {
+				has_country_flag = TOR_unlock_tiffania
+			}
+			traits = {
+				TOR_half_elf_blessing
+			}
+		}
+	}
+	TOR_Luctiana = {
+		name = Luctiana
+		portraits = {
+			civilian = {
+				large = "gfx/characters/character/leaders/TOR/TOR_Luctiana.dds"
+				small = GFX_idea_advisor_TOR_Luctiana
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = TOR_Luctiana
+			allowed = {
+				original_tag = TOR
+			}
+			available = {
+				has_country_flag = TOR_unlock_luctiana
+			}
+			traits = {
+				TOR_elf_theorist
+			}
 		}
 	}
 }

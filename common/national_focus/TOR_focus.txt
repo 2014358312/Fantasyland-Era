@@ -1,0 +1,1968 @@
+### search_filters = { FOCUS_FILTER_POLITICAL }
+### search_filters = { FOCUS_FILTER_RESEARCH }
+### search_filters = { FOCUS_FILTER_INDUSTRY }
+### search_filters = { FOCUS_FILTER_STABILITY }
+### search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+### search_filters = { FOCUS_FILTER_MANPOWER }
+### search_filters = { FOCUS_FILTER_ANNEXATION }
+#!gfx:interface\goals\FE_country_TOR_goal.gfx
+#!localisation:localisation\simp_chinese\00_FE_country_TOR_l_simp_chinese.yml
+
+focus_tree = {
+	id = TOR_focus_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = TOR
+		}
+	}
+
+	default = no
+
+    continuous_focus_position = {
+        x = 20
+        y = 1500
+    }
+
+	# ==================== 第一段：王权的根基 ====================
+	# 王权 TOR_crown_power / 贵族 TOR_noble_support / 教会 TOR_church_support / 阴谋 TOR_plot / 民心 TOR_people_support
+	focus = {
+		id = TOR_empty_throne
+		icon = GFX_focus_TOR_empty_throne
+		x = 0
+		y = 0
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			set_variable = { TOR_crown_power = 10 }
+			set_variable = { TOR_noble_support = 20 }
+			set_variable = { TOR_church_support = 10 }
+			set_variable = { TOR_plot = 40 }
+			set_variable = { TOR_people_support = 10 }
+			add_ideas = TOR_power_vacuum_idea
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_royal_council_reconvene
+		icon = GFX_focus_TOR_royal_council_reconvene
+		relative_position_id = TOR_empty_throne
+		x = -12
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_empty_throne
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 50
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_blood_of_wales
+		icon = GFX_focus_TOR_blood_of_wales
+		relative_position_id = TOR_empty_throne
+		x = 0
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_empty_throne
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_opinion_modifier = {
+				target = RSL
+				modifier = TOR_wales_blood_opinion
+			}
+			add_stability = -0.05
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_marianne_silence
+		icon = GFX_focus_TOR_marianne_silence
+		relative_position_id = TOR_empty_throne
+		x = 4
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_empty_throne
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_to_variable = { TOR_crown_power = -5 }
+			add_to_variable = { TOR_plot = 5 }
+			add_ideas = TOR_marianne_queen_mother_idea
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_secret_marriage_rumor
+		icon = GFX_focus_TOR_secret_marriage_rumor
+		relative_position_id = TOR_blood_of_wales
+		x = 0
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_blood_of_wales
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_to_variable = { TOR_plot = 10 }
+			add_stability = -0.03
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_queens_decision
+		icon = GFX_focus_TOR_queens_decision
+		relative_position_id = TOR_secret_marriage_rumor
+		x = 0
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_secret_marriage_rumor
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			remove_ideas = TOR_power_vacuum_idea
+			add_to_variable = { TOR_crown_power = 10 }
+			add_to_variable = { TOR_noble_support = -5 }
+			add_political_power = 100
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# ==================== A 自救线 ====================
+	focus = {
+		id = TOR_sell_crown_assets
+		icon = GFX_focus_TOR_sell_crown_assets
+		relative_position_id = TOR_royal_council_reconvene
+		x = 0
+		y = 3
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_royal_council_reconvene
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+			}
+			add_political_power = 75
+			add_stability = -0.03
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_royal_finance_reform
+		icon = GFX_focus_TOR_royal_finance_reform
+		relative_position_id = TOR_sell_crown_assets
+		x = -2
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_sell_crown_assets
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.03
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_coronation_and_people
+		icon = GFX_focus_TOR_coronation_and_people
+		relative_position_id = TOR_sell_crown_assets
+		x = 2
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_sell_crown_assets
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = 0.10
+			add_war_support = 0.05
+			add_to_variable = { TOR_people_support = 15 }
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_commoner_petition
+		icon = GFX_focus_TOR_commoner_petition
+		relative_position_id = TOR_coronation_and_people
+		x = -2
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_coronation_and_people
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 25
+			add_to_variable = { TOR_people_support = 10 }
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_poor_relief_decree
+		icon = GFX_focus_TOR_poor_relief_decree
+		relative_position_id = TOR_commoner_petition
+		x = 0
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_commoner_petition
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = 0.05
+			add_to_variable = { TOR_people_support = 15 }
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_queen_tour
+		icon = GFX_focus_TOR_queen_tour
+		relative_position_id = TOR_coronation_and_people
+		x = 0
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_coronation_and_people
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = 0.05
+			add_to_variable = { TOR_people_support = 10 }
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_royal_propaganda
+		icon = GFX_focus_TOR_royal_propaganda
+		relative_position_id = TOR_coronation_and_people
+		x = 2
+		y = 2
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		# 需要 加冕礼与民心 或 中央集权改革
+		prerequisite = {
+			focus = TOR_coronation_and_people
+			focus = TOR_centralization_reform
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_war_support = 0.05
+			add_to_variable = { TOR_people_support = 10 }
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# ==================== B 贵族妥协线 ====================
+	focus = {
+		id = TOR_valiere_compromise
+		icon = GFX_focus_TOR_valiere_compromise
+		relative_position_id = TOR_queens_decision
+		x = 6
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_queens_decision
+		}
+
+		mutually_exclusive = {
+			focus = TOR_crown_above_all
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_to_variable = { TOR_noble_support = 20 }
+			add_to_variable = { TOR_crown_power = -10 }
+			add_stability = 0.05
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_noble_parliament_seats
+		icon = GFX_focus_TOR_noble_parliament_seats
+		relative_position_id = TOR_valiere_compromise
+		x = -2
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_valiere_compromise
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+			add_to_variable = { TOR_noble_support = 10 }
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_valiere_marriage
+		icon = GFX_focus_TOR_valiere_marriage
+		relative_position_id = TOR_valiere_compromise
+		x = 2
+		y = 2
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_valiere_compromise
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_to_variable = { TOR_noble_support = 15 }
+			add_stability = 0.03
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_local_governor_system
+		icon = GFX_focus_TOR_local_governor_system
+		relative_position_id = TOR_noble_parliament_seats
+		x = -2
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_noble_parliament_seats
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_noble_military_budget
+		icon = GFX_focus_TOR_noble_military_budget
+		relative_position_id = TOR_noble_parliament_seats
+		x = 0
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_noble_parliament_seats
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_offsite_building = {
+				type = arms_factory
+				level = 2
+			}
+			add_war_support = 0.05
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_duel_ban
+		icon = GFX_focus_TOR_duel_ban
+		relative_position_id = TOR_noble_parliament_seats
+		x = 2
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_noble_parliament_seats
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 25
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_noble_military_committee
+		icon = GFX_focus_TOR_noble_military_committee
+		relative_position_id = TOR_noble_military_budget
+		x = 0
+		y = 2
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_noble_military_budget
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_war_support = 0.05
+			add_political_power = 50
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_co_rule_charter
+		icon = GFX_focus_TOR_co_rule_charter
+		relative_position_id = TOR_noble_military_committee
+		x = 0
+		y = 2
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_noble_military_committee
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_stability = 0.10
+			add_political_power = 100
+			add_to_variable = { TOR_noble_support = 10 }
+			add_to_variable = { TOR_crown_power = -5 }
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# ==================== C 王权集权线 ====================
+	focus = {
+		id = TOR_crown_above_all
+		icon = GFX_focus_TOR_crown_above_all
+		relative_position_id = TOR_queens_decision
+		x = -4
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_queens_decision
+		}
+
+		mutually_exclusive = {
+			focus = TOR_valiere_compromise
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_to_variable = { TOR_crown_power = 25 }
+			add_to_variable = { TOR_noble_support = -20 }
+			add_stability = 0.03
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_purge_court
+		icon = GFX_focus_TOR_purge_court
+		relative_position_id = TOR_crown_above_all
+		x = 0
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_crown_above_all
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_to_variable = { TOR_plot = -20 }
+			add_political_power = 75
+			add_stability = -0.03
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_investigation_expand
+		icon = GFX_focus_TOR_investigation_expand
+		relative_position_id = TOR_purge_court
+		x = -2
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_purge_court
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 50
+			add_to_variable = { TOR_plot = -5 }
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_centralization_reform
+		icon = GFX_focus_TOR_centralization_reform
+		relative_position_id = TOR_purge_court
+		x = 2
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_purge_court
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_stability = 0.10
+			add_political_power = 100
+			add_to_variable = { TOR_crown_power = 10 }
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_royal_council_reform
+		icon = GFX_focus_TOR_royal_council_reform
+		relative_position_id = TOR_centralization_reform
+		x = -2
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_centralization_reform
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.03
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_local_appoint
+		icon = GFX_focus_TOR_local_appoint
+		relative_position_id = TOR_royal_council_reform
+		x = 0
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_royal_council_reform
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_to_variable = { TOR_crown_power = 10 }
+			add_political_power = 50
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_standing_army_loyalty
+		icon = GFX_focus_TOR_standing_army_loyalty
+		relative_position_id = TOR_centralization_reform
+		x = 2
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_centralization_reform
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_war_support = 0.05
+			add_stability = 0.03
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_iron_fist_propaganda
+		icon = GFX_focus_TOR_iron_fist_propaganda
+		relative_position_id = TOR_standing_army_loyalty
+		x = 0
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_standing_army_loyalty
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_war_support = 0.05
+			add_stability = -0.03
+			add_to_variable = { TOR_people_support = -5 }
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_oath_of_loyalty
+		icon = GFX_focus_TOR_oath_of_loyalty
+		relative_position_id = TOR_iron_fist_propaganda
+		x = 0
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_iron_fist_propaganda
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = 0.10
+			add_war_support = 0.05
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_second_purge
+		icon = GFX_focus_TOR_second_purge
+		relative_position_id = TOR_oath_of_loyalty
+		x = 0
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_oath_of_loyalty
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_to_variable = { TOR_plot = -30 }
+			add_stability = -0.05
+			add_political_power = 75
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# ==================== D 王后摄政线 ====================
+	focus = {
+		id = TOR_marianne_regency
+		icon = GFX_focus_TOR_marianne_regency
+		relative_position_id = TOR_marianne_silence
+		x = 0
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_marianne_silence
+		}
+		prerequisite = {
+			focus = TOR_blood_of_wales
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_to_variable = { TOR_crown_power = -15 }
+			add_to_variable = { TOR_noble_support = 10 }
+			add_stability = 0.03
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_return_power_to_queen
+		icon = GFX_focus_TOR_return_power_to_queen
+		relative_position_id = TOR_marianne_regency
+		x = 0
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_marianne_regency
+		}
+
+		# 需要自救线任意两个成果
+		available = {
+			OR = {
+				AND = {
+					has_completed_focus = TOR_poor_relief_decree
+					has_completed_focus = TOR_queen_tour
+				}
+				AND = {
+					has_completed_focus = TOR_poor_relief_decree
+					has_completed_focus = TOR_royal_propaganda
+				}
+				AND = {
+					has_completed_focus = TOR_queen_tour
+					has_completed_focus = TOR_royal_propaganda
+				}
+			}
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_to_variable = { TOR_crown_power = 15 }
+			add_stability = 0.05
+			add_war_support = 0.03
+			add_political_power = 25
+			add_country_leader_role = {
+    			character = TOR_Henrietta_De_Torlistine
+    			promote_leader = yes
+    			country_leader = {
+        			ideology = absolutism_subtype
+        			expire = "1100.1.1.1"
+        			traits = { }
+    			}
+			}
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# ==================== E 教会魔法线 ====================
+	focus = {
+		id = TOR_papal_negotiation
+		icon = GFX_focus_TOR_papal_negotiation
+		relative_position_id = TOR_queens_decision
+		x = 12
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_queens_decision
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_to_variable = { TOR_church_support = 15 }
+			add_political_power = 50
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_tristain_church_autonomy
+		icon = GFX_focus_TOR_tristain_church_autonomy
+		relative_position_id = TOR_papal_negotiation
+		x = 2
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_papal_negotiation
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_to_variable = { TOR_church_support = 10 }
+			add_to_variable = { TOR_crown_power = 5 }
+			add_stability = 0.03
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_magic_academy_charter
+		icon = GFX_focus_TOR_magic_academy_charter
+		relative_position_id = TOR_papal_negotiation
+		x = -2
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_papal_negotiation
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_ideas = TOR_magic_academy_charter_idea
+			add_political_power = 50
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_magic_academy_reform
+		icon = GFX_focus_TOR_magic_academy_reform
+		relative_position_id = TOR_magic_academy_charter
+		x = 0
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_magic_academy_charter
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			remove_ideas = TOR_magic_academy_charter_idea
+			add_ideas = TOR_magic_academy_reform_idea
+			add_political_power = 50
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_void_guardian_propaganda
+		icon = GFX_focus_TOR_void_guardian_propaganda
+		relative_position_id = TOR_magic_academy_reform
+		x = -1
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		# 需要 魔法学院改革 或 联姻
+		prerequisite = {
+			focus = TOR_magic_academy_reform
+			focus = TOR_valiere_marriage
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_to_variable = { TOR_people_support = 5 }
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# ==================== 第三段：宫廷暗影 ====================
+	focus = {
+		id = TOR_cromwell_death
+		icon = GFX_focus_TOR_cromwell_death
+		relative_position_id = TOR_queens_decision
+		x = 0
+		y = 8
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		# 需要 共治宪章 或 二次清洗
+		prerequisite = {
+			focus = TOR_co_rule_charter
+			focus = TOR_second_purge
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			country_event = {
+				id = FE_TOR_politics.1
+			}
+			add_to_variable = { TOR_plot = 10 }
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_counterintel_network
+		icon = GFX_focus_TOR_counterintel_network
+		relative_position_id = TOR_cromwell_death
+		x = 0
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_cromwell_death
+		}
+
+		available = {
+			political_power > 75
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = -75
+			add_to_variable = { TOR_plot = -25 }
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_interrogate_cromwell
+		icon = GFX_focus_TOR_interrogate_cromwell
+		relative_position_id = TOR_counterintel_network
+		x = -4
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_counterintel_network
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_to_variable = { TOR_plot = -10 }
+			add_political_power = 50
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_royal_guard_rotation
+		icon = GFX_focus_TOR_royal_guard_rotation
+		relative_position_id = TOR_counterintel_network
+		x = 0
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_counterintel_network
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_to_variable = { TOR_plot = -10 }
+			add_stability = 0.03
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_queens_shadow
+		icon = GFX_focus_TOR_queens_shadow
+		relative_position_id = TOR_counterintel_network
+		x = 4
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_counterintel_network
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			if = {
+				limit = {
+					check_variable = { TOR_plot < 31 }
+				}
+				add_ideas = TOR_queens_shadow_spirit
+			}
+			add_political_power = 50
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_shadow_advisors
+		icon = GFX_focus_TOR_shadow_advisors
+		relative_position_id = TOR_queens_shadow
+		x = -2
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_queens_shadow
+		}
+
+		mutually_exclusive = {
+			focus = TOR_court_great_purge
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = 0.05
+			add_to_variable = { TOR_plot = -10 }
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_court_great_purge
+		icon = GFX_focus_TOR_court_great_purge
+		relative_position_id = TOR_queens_shadow
+		x = 2
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_queens_shadow
+		}
+
+		mutually_exclusive = {
+			focus = TOR_shadow_advisors
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_to_variable = { TOR_plot = -40 }
+			add_stability = -0.20
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_fake_wales_incident
+		icon = GFX_focus_TOR_fake_wales_incident
+		relative_position_id = TOR_shadow_advisors
+		x = 0
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_shadow_advisors
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_stability = -0.03
+			add_to_variable = { TOR_plot = -15 }
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_queen_security_regulation
+		icon = GFX_focus_TOR_queen_security_regulation
+		relative_position_id = TOR_fake_wales_incident
+		x = 0
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_fake_wales_incident
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = 0.05
+			add_to_variable = { TOR_plot = -10 }
+			add_political_power = 50
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# ==================== 终局 ====================
+	focus = {
+		id = TOR_tristain_dawn
+		icon = GFX_focus_TOR_tristain_dawn
+		relative_position_id = TOR_counterintel_network
+		x = 0
+		y = 5
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_interrogate_cromwell
+		}
+		prerequisite = {
+			focus = TOR_royal_guard_rotation
+		}
+		# 安全条例 或 宫廷大清洗
+		prerequisite = {
+			focus = TOR_queen_security_regulation
+			focus = TOR_court_great_purge
+		}
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = 0.10
+			add_war_support = 0.05
+			add_political_power = 100
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_limited_constitution
+		icon = GFX_focus_TOR_limited_constitution
+		relative_position_id = TOR_tristain_dawn
+		x = -6
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_tristain_dawn
+		}
+
+		available = {
+			has_completed_focus = TOR_co_rule_charter
+			has_completed_focus = TOR_poor_relief_decree
+		}
+
+		search_filters = { FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_ideas = TOR_limited_constitution_spirit
+			add_stability = 0.05
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_iron_throne
+		icon = GFX_focus_TOR_iron_throne
+		relative_position_id = TOR_tristain_dawn
+		x = -2
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_tristain_dawn
+		}
+
+		available = {
+			has_completed_focus = TOR_iron_fist_propaganda
+			has_completed_focus = TOR_court_great_purge
+		}
+
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_ideas = TOR_iron_throne_spirit
+			add_war_support = 0.05
+			add_stability = -0.03
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_sanctified_crown
+		icon = GFX_focus_TOR_sanctified_crown
+		relative_position_id = TOR_tristain_dawn
+		x = 2
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_tristain_dawn
+		}
+
+		available = {
+			has_completed_focus = TOR_tristain_church_autonomy
+			has_completed_focus = TOR_queen_security_regulation
+		}
+
+		search_filters = { FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_ideas = TOR_sanctified_crown_spirit
+			add_stability = 0.05
+			add_political_power = 50
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = TOR_dusk_of_regent
+		icon = GFX_focus_TOR_dusk_of_regent
+		relative_position_id = TOR_tristain_dawn
+		x = 6
+		y = 1
+
+		cost = 5
+
+		allow_branch = {
+	    }
+
+		prerequisite = {
+			focus = TOR_tristain_dawn
+		}
+		
+		available = {
+			has_completed_focus = TOR_return_power_to_queen
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_ideas = TOR_dusk_of_regent_spirit
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
+
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		cancelable = yes
+		bypass_if_unavailable = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

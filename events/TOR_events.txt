@@ -1,0 +1,45 @@
+# 托里斯汀政治线事件
+#!localisation:localisation\simp_chinese\00_FE_country_TOR_l_simp_chinese.yml
+
+add_namespace = FE_TOR_politics
+add_namespace = TOR_political_news
+
+# 克罗威姆遇刺
+country_event = {
+	id = FE_TOR_politics.1
+	title = FE_TOR_politics.1.t
+	desc = FE_TOR_politics.1.desc
+	picture = GFX_report_event_EYP_01
+
+	is_triggered_only = yes
+
+	option = {
+		name = FE_TOR_politics.1.a
+		add_war_support = 0.05
+		add_to_variable = { TOR_plot = -10 }
+	}
+	option = {
+		name = FE_TOR_politics.1.b
+		add_political_power = -50
+		add_to_variable = { TOR_plot = -15 }
+		add_stability = -0.02
+	}
+	option = {
+		name = FE_TOR_politics.1.c
+		add_stability = -0.03
+		add_to_variable = { TOR_plot = 5 }
+	}
+}
+
+#暂放于此_加冕
+news_event = {
+    id = TOR_political_news.1
+    title = TOR_political_news.1.t
+    desc = TOR_political_news.1.desc
+    picture = GFX_event_news_celebration_of_Henrietta
+    major = yes
+    is_triggered_only = yes
+    option = {
+        name = TOR_political_news.1.a
+    }
+}
