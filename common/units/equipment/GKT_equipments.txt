@@ -9,16 +9,6 @@ equipments = {
 		interface_category = interface_category_armor
 		priority = 2000
 		module_slots = {
-			sight_type_slot = {
-				required = yes
-				allowed_module_categories = {
-					doll_iron_sight
-					doll_optical_sight
-					doll_holographic_sight
-					doll_riflescope
-					doll_spare_sight
-				}
-			}
 			magazine_type_slot = {
 				required = yes
 				allowed_module_categories = {
@@ -26,6 +16,15 @@ equipments = {
 					doll_high_velocity
 					doll_armour_piercing_projectile_no_mg
 					doll_sniper_shells_no_mg
+				}
+			}
+			sight_type_slot = {
+				required = no
+				allowed_module_categories = {
+					doll_optical_sight
+					doll_holographic_sight
+					doll_riflescope
+					doll_spare_sight
 				}
 			}
 			modification_type_slot = {
@@ -58,8 +57,6 @@ equipments = {
 					fire_control_component
 				}
 			}
-			special_type_slot_2 = special_type_slot_1
-			special_type_slot_3 = special_type_slot_1
 			secondary_magazine_type_slot = {
 				required = no
 			}
@@ -117,11 +114,9 @@ equipments = {
 			count < 2
 		}
 		default_modules = {
-			sight_type_slot = doll_generic_iron_sight
 			modification_type_slot = doll_civilian_use
 			adaptivity_type_slot = doll_basic_field_supply
 		}
-		fuel_consumption = 0
 		maximum_speed = 6
 		build_cost_ic = 0.25
 		reliability = 0.8
@@ -132,14 +127,12 @@ equipments = {
 			steel = 1
 		}
 		lend_lease_cost = 8
-		manpower = 5
 		scaled_by_reliability = {
 			max_strength = 2
 		}
 	}
 	doll_equipment_ar_0 = {
 		abbreviation = "dh0"
-		derived_variant_name = doll_equipment_ar_0
 		visual_level = 0
 		year = 975
 		archetype = doll_equipment_ar
@@ -152,14 +145,12 @@ equipments = {
 	}
 	doll_equipment_ar_1 = {
 		abbreviation = "dh1"
-		derived_variant_name = doll_equipment_ar_1
 		visual_level = 0
 		year = 1001
 		archetype = doll_equipment_ar
 		parent = doll_equipment_ar_0
 		priority = 2000
 		module_slots = {
-			sight_type_slot = inherit
 			magazine_type_slot = {
 				required = yes
 				allowed_module_categories = {
@@ -173,6 +164,7 @@ equipments = {
 					doll_special_armour_piercing_projectile
 				}
 			}
+			sight_type_slot = inherit
 			modification_type_slot = {
 				required = yes
 				allowed_module_categories = {
@@ -211,7 +203,6 @@ equipments = {
 				}
 			}
 			special_type_slot_2 = special_type_slot_1
-			special_type_slot_3 = special_type_slot_1
 			secondary_magazine_type_slot = {
 				required = no
 				allowed_module_categories = {
@@ -228,15 +219,14 @@ equipments = {
 	}
 	doll_equipment_ar_2 = {
 		abbreviation = "dh2"
-		derived_variant_name = doll_equipment_ar_2
 		visual_level = 0
 		year = 1007
 		archetype = doll_equipment_ar
 		parent = doll_equipment_ar_1
 		priority = 2000
 		module_slots = {
-			sight_type_slot = inherit
 			magazine_type_slot = inherit
+			sight_type_slot = inherit
 			modification_type_slot = {
 				required = yes
 				allowed_module_categories = {
@@ -253,7 +243,7 @@ equipments = {
 			bulletproof_exo_type_slot = inherit
 			special_type_slot_1 = inherit
 			special_type_slot_2 = inherit
-			special_type_slot_3 = inherit
+			special_type_slot_3 = special_type_slot_1
 			secondary_magazine_type_slot = inherit
 		}
 		build_cost_ic = 0.45

@@ -902,6 +902,7 @@ equipment_modules = {
 		abbreviation = "cvu"
 		category = doll_generic_modification
 		sfx = sfx_ui_sd_module_sonar
+		forbid_equipment_type_exact_match = { armor anti_tank rocket }
 		allowed_module_categories = {
 			secondary_magazine_type_slot = {
 				doll_computing_chip
@@ -918,6 +919,7 @@ equipment_modules = {
 		abbreviation = "mlm"
 		category = doll_generic_modification
 		sfx = sfx_ui_sd_module_sonar
+		forbid_equipment_type_exact_match = { armor anti_tank rocket }
 		allowed_module_categories = {
 			secondary_magazine_type_slot = {
 				doll_computing_chip
@@ -929,7 +931,7 @@ equipment_modules = {
 			}
 		}
 		add_stats = {
-			build_cost_ic = 0.25
+			build_cost_ic = 0.5
 			breakthrough = 4
 			defense = 4
 		}
@@ -937,13 +939,14 @@ equipment_modules = {
 		xp_cost = 5
 		can_convert_from = {
 			module = doll_civilian_use
-			convert_cost_ic = 0.1
+			convert_cost_ic = 0.25
 		}
 	}
 	doll_strength_enhancement = {
 		abbreviation = "ste"
 		category = doll_generic_modification
 		sfx = sfx_ui_sd_module_sonar
+		forbid_equipment_type_exact_match = { armor anti_tank rocket }
 		allowed_module_categories = {
 			secondary_magazine_type_slot = {
 				doll_computing_chip
@@ -959,7 +962,7 @@ equipment_modules = {
 			armor_value = 5
 		}
 		xp_cost = 5
-		dismantle_cost_ic  = 0.25
+		dismantle_cost_ic  = 0.5
 		build_cost_resources = {
 			steel = 1
 		}
@@ -970,6 +973,7 @@ equipment_modules = {
 		abbreviation = "std"
 		category = doll_generic_modification
 		sfx = sfx_ui_sd_module_sonar
+		forbid_equipment_type_exact_match = { armor anti_tank rocket }
 		allowed_module_categories = {
 			secondary_magazine_type_slot = {
 				doll_computing_chip
@@ -981,14 +985,14 @@ equipment_modules = {
 			}
 		}
 		add_stats = {
-			build_cost_ic = 0.25
+			build_cost_ic = 0.5
 			reliability = 0.15
 		}
 		dismantle_cost_ic  = 0.25
 		xp_cost = 5
 		can_convert_from = {
 			module = doll_civilian_use
-			convert_cost_ic = 0.1
+			convert_cost_ic = 0.25
 		}
 	}
 	doll_lightweight_design = {
@@ -1009,7 +1013,7 @@ equipment_modules = {
 			artillery
 			rocket
 		}
-		dismantle_cost_ic  = 0.25
+		dismantle_cost_ic  = 0.5
 		xp_cost = 5
 		multiply_stats = {
 			build_cost_ic = -0.1
@@ -1098,7 +1102,7 @@ equipment_modules = {
 		category = doll_environmental_adaptivity
 		sfx = sfx_ui_sd_module_sonar
 		add_stats = {
-			build_cost_ic = 0.25
+			build_cost_ic = 0.5
 			acclimatization_cold_climate_gain_factor = 0.05
 			acclimatization_hot_climate_gain_factor = 0.05
 			reliability = 0.05
@@ -1428,12 +1432,6 @@ equipment_modules = {
 			build_cost_ic = 0.25
 		}
 		xp_cost = 2
-	}
-	doll_generic_iron_sight = {
-		abbreviation = "irs"
-		category = doll_iron_sight
-		sfx = sfx_ui_sd_module_turret
-		xp_cost = 1
 	}
 	doll_BM_optical_sight = {
 		abbreviation = "bos"

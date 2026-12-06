@@ -13,6 +13,9 @@ technologies = {
 	tactical_doll = {
 		enable_equipments = {
 			doll_equipment_ar_0
+			doll_equipment_rf_0
+			doll_equipment_smg_0
+			doll_equipment_hg_0
 		}
 		enable_subunits = {
 			tactical_doll_hg
@@ -30,12 +33,14 @@ technologies = {
 			doll_ILMH1_hollow_point
 			doll_civilian_use
 			doll_stable_design
+			doll_basic_field_supply
 			doll_generic_iron_sight
 		}
 		on_research_complete = {
 			hidden_effect = {
 				load_oob = "unlock_tactical_doll"
 				set_technology = {
+					tactical_doll_unlock_tech = 1
 					doll_M61_armour_piercing_projectile_no_mg_tech = 1
 					doll_ILMH1_hollow_point_secondary_tech = 1
 					popup = no
@@ -83,6 +88,13 @@ technologies = {
 		}
 		enable_equipments = {
 			doll_equipment_ar_1
+			doll_equipment_rf_1
+			doll_equipment_sg_1
+			doll_equipment_smg_1
+			doll_equipment_mg_1
+			doll_equipment_amphibious_1
+			doll_equipment_hg_1
+			doll_equipment_parachuted_1
 		}
 		enable_equipment_modules = {
 			doll_BK_rifled_slug
@@ -153,6 +165,12 @@ technologies = {
 	tactical_doll2 = {
 		enable_equipments = {
 			doll_equipment_ar_2
+			doll_equipment_rf_2
+			doll_equipment_sg_2
+			doll_equipment_smg_2
+			doll_equipment_mg_2
+			doll_equipment_hg_1
+			doll_equipment_third_generation_2
 		}
 		research_cost = 1.5
 		start_year = 1007
@@ -1074,6 +1092,9 @@ technologies = {
 		}
 	}
 	tactical_night_vision_device = {
+		allow = {
+			has_tech = tactical_doll
+		}
 		land_night_attack = 0.05
 		research_cost = 1.5
 		start_year = 1000
@@ -1154,6 +1175,9 @@ technologies = {
 		}
 	}
 	tactical_equipment_sight = {
+		allow = {
+			has_tech = tactical_doll
+		}
 		enable_equipment_modules = {
 			doll_BM_optical_sight
 			doll_EOT506_holographic_sight
@@ -1451,6 +1475,9 @@ technologies = {
 		}
 	}
 	tactical_equipment_accessory = {
+		allow = {
+			has_tech = tactical_doll
+		}
 		enable_equipment_modules = {
 			doll_thermostatic_system
 			doll_IOP_T1_exo
@@ -1572,6 +1599,24 @@ technologies = {
 		special_project_specialization = { specialization_griffin }
 		ai_will_do = {
 			factor = 1
+		}
+	}
+	tactical_doll_unlock_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_subunits = {
+			tactical_doll_ar_unlock
+			tactical_doll_rf_unlock
+			tactical_doll_sg_unlock
+			tactical_doll_smg_unlock
+			tactical_doll_mg_unlock
+			tactical_doll_amphibious_unlock
+			tactical_doll_hg_unlock
+			tactical_doll_parachuted_unlock
+			tactical_doll_third_generation_unlock
 		}
 	}
 	doll_M61_armour_piercing_projectile_no_mg_tech = {
@@ -1702,6 +1747,16 @@ technologies = {
 		research_cost = 1
 		enable_equipment_modules = {
 			doll_00_buckshot_secondary
+		}
+	}
+	doll_000_buckshot_secondary_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_equipment_modules = {
+			doll_000_buckshot_secondary
 		}
 	}
 	doll_6_birdshot_secondary_tech = {
