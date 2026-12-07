@@ -1,20 +1,72 @@
 upgrades = {
-	GKT_doll_speed_upgrade = {
-		abbreviation = "dsp"
-		max_level = 18
+	GKT_doll_accuracy_upgrade = {
+		abbreviation = "dac"
+		max_level = 20
 		cost = land
 		linear_cost = {
 			cost_by_level = 1
 			cost_by_level_for_licensed_equipment = 5
 		}
 		level_requirements = {
-			5 = {
+			6 = {
 				has_tech = tactical_doll1
 			}
-			10 = {
+			11 = {
 				has_tech = tactical_doll2
 			}
-			15 = {
+			16 = {
+				is_special_project_completed = sp:sp_griffin_third_generation_tactical_doll
+			}
+		}
+		reliability = -0.015
+		ap_attack = 0.02
+		air_attack = 0.05
+		add_stats = {
+			build_cost_ic = 0.05
+		}
+	}
+	GKT_doll_rate_of_fire_upgrade = {
+		abbreviation = "drf"
+		max_level = 20
+		cost = land
+		linear_cost = {
+			cost_by_level = 1
+			cost_by_level_for_licensed_equipment = 5
+		}
+		level_requirements = {
+			6 = {
+				has_tech = tactical_doll1
+			}
+			11 = {
+				has_tech = tactical_doll2
+			}
+			16 = {
+				is_special_project_completed = sp:sp_griffin_third_generation_tactical_doll
+			}
+		}
+		reliability = -0.015
+		defense = 0.02
+		breakthrough = 0.02
+		add_stats = {
+			build_cost_ic = 0.05
+		}
+	}
+	GKT_doll_evasion_upgrade = {
+		abbreviation = "dev"
+		max_level = 20
+		cost = land
+		linear_cost = {
+			cost_by_level = 1
+			cost_by_level_for_licensed_equipment = 5
+		}
+		level_requirements = {
+			6 = {
+				has_tech = tactical_doll1
+			}
+			11 = {
+				has_tech = tactical_doll2
+			}
+			16 = {
 				is_special_project_completed = sp:sp_griffin_third_generation_tactical_doll
 			}
 		}
@@ -24,39 +76,132 @@ upgrades = {
 			maximum_speed = 0.1
 		}
 	}
-	GKT_doll_armor_upgrade = {
-		abbreviation = "dar"
+	GKT_doll_damage_upgrade = {
+		abbreviation = "dda"
 		max_level = 20
 		cost = land
 		linear_cost = {
 			cost_by_level = 1
-			cost_by_level_for_licensed_equipment = 2
+			cost_by_level_for_licensed_equipment = 5
 		}
 		level_requirements = {
-			5 = {
+			6 = {
 				has_tech = tactical_doll1
 			}
-			10 = {
+			11 = {
 				has_tech = tactical_doll2
 			}
-			15 = {
+			16 = {
 				is_special_project_completed = sp:sp_griffin_third_generation_tactical_doll
 			}
 		}
-		resource_cost_thresholds = {
-			10 = {
-				steel = 1
+		reliability = -0.015
+		soft_attack = 0.02
+		hard_attack = 0.02
+		add_stats = {
+			build_cost_ic = 0.05
+		}
+	}
+	GKT_hoc_pierce_upgrade = {
+		abbreviation = "hpi"
+		max_level = 20
+		cost = land
+		linear_cost = {
+			cost_by_level = 1
+			cost_by_level_for_licensed_equipment = 5
+		}
+		level_requirements = {
+			6 = {
+				has_tech = hoc_equipment_1_tech
 			}
-			15 = {
-				steel = 1
+			11 = {
+				has_tech = hoc_equipment_2_tech
+			}
+			16 = {
+				has_tech = tactical_mecha1
 			}
 		}
 		reliability = -0.015
 		add_stats = {
-			maximum_speed = -0.05
-			breakthrough = 0.25
 			build_cost_ic = 0.1
-			armor_value = 1.5
+			additional_collateral_damage = 2
+		}
+	}
+	GKT_hoc_reload_upgrade = {
+		abbreviation = "hrl"
+		max_level = 20
+		cost = land
+		linear_cost = {
+			cost_by_level = 1
+			cost_by_level_for_licensed_equipment = 5
+		}
+		level_requirements = {
+			6 = {
+				has_tech = hoc_equipment_1_tech
+			}
+			11 = {
+				has_tech = hoc_equipment_2_tech
+			}
+			16 = {
+				has_tech = tactical_mecha1
+			}
+		}
+		reliability = -0.015
+		defense = 0.02
+		breakthrough = 0.02
+		add_stats = {
+			build_cost_ic = 0.1
+		}
+	}
+	GKT_hoc_precision_upgrade = {
+		abbreviation = "hpr"
+		max_level = 20
+		cost = land
+		linear_cost = {
+			cost_by_level = 1
+			cost_by_level_for_licensed_equipment = 5
+		}
+		level_requirements = {
+			6 = {
+				has_tech = hoc_equipment_1_tech
+			}
+			11 = {
+				has_tech = hoc_equipment_2_tech
+			}
+			16 = {
+				has_tech = tactical_mecha1
+			}
+		}
+		reliability = -0.015
+		ap_attack = 0.02
+		add_stats = {
+			build_cost_ic = 0.1
+		}
+	}
+	GKT_hoc_lethality_upgrade = {
+		abbreviation = "hlt"
+		max_level = 20
+		cost = land
+		linear_cost = {
+			cost_by_level = 1
+			cost_by_level_for_licensed_equipment = 5
+		}
+		level_requirements = {
+			6 = {
+				has_tech = hoc_equipment_1_tech
+			}
+			11 = {
+				has_tech = hoc_equipment_2_tech
+			}
+			16 = {
+				has_tech = tactical_mecha1
+			}
+		}
+		reliability = -0.015
+		soft_attack = 0.02
+		hard_attack = 0.02
+		add_stats = {
+			build_cost_ic = 0.1
 		}
 	}
 	GKT_mobile_armor_speed_upgrade = {

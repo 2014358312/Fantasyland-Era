@@ -18,6 +18,18 @@ technologies = {
 			anti_tank_unit
 			anti_tank_support_unit
 		}
+		enable_equipment_modules = {
+			hoc_module_anti_tank
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					hoc_unit_unlock_tech = 1
+					hoc_equipment_0_tech = 1
+					popup = no
+				}
+			}
+		}
 		path = {
 			leads_to_tech = ATW_tech1
 			research_cost_coeff = 1
@@ -80,6 +92,14 @@ technologies = {
 	ATW_tech2 = {
 		enable_equipments = {
 			anti_tank_weapons_1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					hoc_equipment_1_tech = 1
+					popup = no
+				}
+			}
 		}
 		path = {
 			leads_to_tech = ATW_tech3
@@ -149,6 +169,14 @@ technologies = {
 		enable_equipments = {
 			anti_tank_weapons_2
 		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					hoc_equipment_2_tech = 1
+					popup = no
+				}
+			}
+		}
 		path = {
 			leads_to_tech = ATW_tech5
 			research_cost_coeff = 1
@@ -206,6 +234,18 @@ technologies = {
 			auto_grenade_launcher
 			auto_grenade_launcher_support
 		}
+		enable_equipment_modules = {
+			hoc_module_artillery
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					hoc_unit_unlock_tech = 1
+					hoc_equipment_0_tech = 1
+					popup = no
+				}
+			}
+		}
 		path = {
 			leads_to_tech = AGL_tech1
 			research_cost_coeff = 1
@@ -256,6 +296,14 @@ technologies = {
 	AGL_tech2 = {
 		enable_equipments = {
 			grenade_launcher_1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					hoc_equipment_1_tech = 1
+					popup = no
+				}
+			}
 		}
 		path = {
 			leads_to_tech = AGL_tech3
@@ -312,6 +360,14 @@ technologies = {
 		enable_equipments = {
 			grenade_launcher_2
 		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					hoc_equipment_2_tech = 1
+					popup = no
+				}
+			}
+		}
 		path = {
 			leads_to_tech = AGL_tech5
 			research_cost_coeff = 1
@@ -362,6 +418,18 @@ technologies = {
 		enable_subunits = {
 			mortar_unit
 			mortar_support_unit
+		}
+		enable_equipment_modules = {
+			hoc_module_rocket
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					hoc_unit_unlock_tech = 1
+					hoc_equipment_0_tech = 1
+					popup = no
+				}
+			}
 		}
 		path = {
 			leads_to_tech = MTR_tech1
@@ -427,6 +495,14 @@ technologies = {
 		enable_equipments = {
 			mortar_1
 		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					hoc_equipment_1_tech = 1
+					popup = no
+				}
+			}
+		}
 		path = {
 			leads_to_tech = MTR_tech3
 			research_cost_coeff = 1
@@ -484,6 +560,14 @@ technologies = {
 	MTR_tech4 = {
 		enable_equipments = {
 			mortar_2
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					hoc_equipment_2_tech = 1
+					popup = no
+				}
+			}
 		}
 		path = {
 			leads_to_tech = MTR_tech5
@@ -587,5 +671,48 @@ technologies = {
         allow = {
         	always = no
         }
+	}
+	hoc_unit_unlock_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_subunits = {
+			hoc_unit_unlock
+			anti_tank_unit_unlock
+			auto_grenade_launcher_unlock
+			mortar_unit_unlock
+		}
+	}
+	hoc_equipment_0_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_equipments = {
+			hoc_equipment_0
+		}
+	}
+	hoc_equipment_1_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_equipments = {
+			hoc_equipment_1
+		}
+	}
+	hoc_equipment_2_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_equipments = {
+			hoc_equipment_2
+		}
 	}
 }

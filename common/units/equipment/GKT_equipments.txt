@@ -139,8 +139,10 @@ equipments = {
 		priority = 2000
 		module_slots = inherit
 		upgrades = {
-			GKT_doll_speed_upgrade
-			GKT_doll_armor_upgrade
+			GKT_doll_accuracy_upgrade
+			GKT_doll_rate_of_fire_upgrade
+			GKT_doll_evasion_upgrade
+			GKT_doll_damage_upgrade
 		}
 	}
 	doll_equipment_ar_1 = {
@@ -216,6 +218,11 @@ equipments = {
 		build_cost_ic = 0.35
 		reliability = 1.0
 		armor_value = 8
+		module_add_stats_multiplier = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+			air_attack = 0.05
+		}
 	}
 	doll_equipment_ar_2 = {
 		abbreviation = "dh2"
@@ -250,6 +257,11 @@ equipments = {
 		reliability = 1.2
 		armor_value = 10
 		hardness = 0.2
+		module_add_stats_multiplier = {
+			soft_attack = 0.1
+			hard_attack = 0.1
+			air_attack = 0.1
+		}
 	}
 	doll_equipment_command_doll = {
 		year = 1918
@@ -521,7 +533,7 @@ duplicate_archetypes = {
 		archetype = doll_equipment_ar
 		type = { armor flame }
 		for_each = {
-			build_cost_ic = { add = -0.15 }
+			build_cost_ic = { add = -0.2 }
 			maximum_speed = { add = 1 }
 			armor_value = { set = 0 }
 			hardness = { add = -0.1 }
