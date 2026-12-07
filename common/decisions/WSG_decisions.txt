@@ -4064,6 +4064,263 @@ WSG_from_the_deep_sea_category = {
     }
 }
 
+WSG_theoretical_innovation_category ={
+	WSG_army_theoretical_innovation = {
+		icon = GFX_WSG_decision_category
+		days_mission_timeout = 180
+		allowed = { tag = WSG }
+		priority = 20
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = WSG_army_theoretical_innovation_tt
+			    NOT = { has_idea = WSG_outdated_army_theory06 }
+				NOT = { has_idea = WSG_outdated_army_theory05 }
+				NOT = { has_idea = WSG_outdated_army_theory04 }
+			}
+		}
+		activation = { has_completed_focus = WSG_army_theoretical_innovation_I }
+		selectable_mission = no
+		is_good = yes
+		timeout_effect = {
+			if = {
+				limit = { has_idea = WSG_outdated_army_theory04 }
+			    swap_ideas = {
+				    add_idea = WSG_outdated_army_theory05
+				    remove_idea = WSG_outdated_army_theory04
+			    }
+				activate_mission = WSG_army_theoretical_innovation
+				add_days_mission_timeout  = {
+                    mission = WSG_army_theoretical_innovation
+                    days = 60
+                }
+			}
+			else_if = {
+				limit = { has_idea = WSG_outdated_army_theory05 }
+			    swap_ideas = {
+				    add_idea = WSG_outdated_army_theory06
+				    remove_idea = WSG_outdated_army_theory05
+			    }
+				activate_mission = WSG_army_theoretical_innovation
+				add_days_mission_timeout  = {
+                    mission = WSG_army_theoretical_innovation
+                    days = 120
+                }
+			}
+			else_if = {
+				limit = { has_idea = WSG_outdated_army_theory06 }
+			    swap_ideas = {
+				    add_idea = WSG_shipborne_combat_tactics
+				    remove_idea = WSG_outdated_army_theory06
+			    }
+			}
+		}
+		complete_effect = {}
+		cancel_trigger = {}
+		cancel_effect = {}
+	}
+
+	WSG_air_force_theoretical_innovation = {
+		icon = GFX_WSG_decision_category
+		days_mission_timeout = 180
+		allowed = { tag = WSG }
+		priority = 20
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = WSG_air_force_theoretical_innovation_tt
+			    NOT = { has_idea = WSG_outdated_air_force06 }
+				NOT = { has_idea = WSG_outdated_air_force05 }
+				NOT = { has_idea = WSG_outdated_air_force04 }
+			}
+		}
+		activation = { has_completed_focus = WSG_air_force_theoretical_innovation_I }
+		selectable_mission = no
+		is_good = yes
+		timeout_effect = {
+			if = {
+				limit = { has_idea = WSG_outdated_air_force04 }
+			    swap_ideas = {
+				    add_idea = WSG_outdated_air_force05
+				    remove_idea = WSG_outdated_air_force04
+			    }
+				activate_mission = WSG_air_force_theoretical_innovation
+				add_days_mission_timeout  = {
+                    mission = WSG_air_force_theoretical_innovation
+                    days = 60
+                }
+			}
+			else_if = {
+				limit = { has_idea = WSG_outdated_air_force05 }
+			    swap_ideas = {
+				    add_idea = WSG_outdated_air_force06
+				    remove_idea = WSG_outdated_air_force05
+			    }
+				activate_mission = WSG_air_force_theoretical_innovation
+				add_days_mission_timeout  = {
+                    mission = WSG_air_force_theoretical_innovation
+                    days = 120
+                }
+			}
+			else_if = {
+				limit = { has_idea = WSG_outdated_air_force06 }
+			    swap_ideas = {
+				    add_idea = WSG_ship_aircraft_integration
+				    remove_idea = WSG_outdated_air_force06
+			    }
+			}
+		}
+		complete_effect = {}
+		cancel_trigger = {}
+		cancel_effect = {}
+	}
+
+	WSG_naval_theoretical_innovation = {
+		icon = GFX_WSG_decision_category
+		days_mission_timeout = 180
+		allowed = { tag = WSG }
+		priority = 20
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = WSG_naval_theoretical_innovation_tt
+			    NOT = { has_idea = WSG_fading_glory_navy06 }
+				NOT = { has_idea = WSG_fading_glory_navy05 }
+				NOT = { has_idea = WSG_fading_glory_navy04 }
+			}
+		}
+		activation = { has_completed_focus = WSG_naval_theoretical_innovation_I }
+		selectable_mission = no
+		is_good = yes
+		timeout_effect = {
+			if = {
+				limit = { has_idea = WSG_fading_glory_navy04 }
+			    swap_ideas = {
+				    add_idea = WSG_fading_glory_navy05
+				    remove_idea = WSG_fading_glory_navy04
+			    }
+				activate_mission = WSG_naval_theoretical_innovation
+				add_days_mission_timeout  = {
+                    mission = WSG_naval_theoretical_innovation
+                    days = 60
+                }
+			}
+			else_if = {
+				limit = { has_idea = WSG_fading_glory_navy05 }
+			    swap_ideas = {
+				    add_idea = WSG_fading_glory_navy06
+				    remove_idea = WSG_fading_glory_navy05
+			    }
+				activate_mission = WSG_naval_theoretical_innovation
+				add_days_mission_timeout  = {
+                    mission = WSG_naval_theoretical_innovation
+                    days = 120
+                }
+			}
+			else_if = {
+				limit = { has_idea = WSG_fading_glory_navy06 }
+			    swap_ideas = {
+				    add_idea = WSG_honor_navy
+				    remove_idea = WSG_fading_glory_navy06
+			    }
+			}
+		}
+		complete_effect = {}
+		cancel_trigger = {}
+		cancel_effect = {}
+	}
+
+	WSG_expedited_army_theoretical_innovation = {
+		icon = GFX_WSG_decision_category
+		allowed = {
+			original_tag = WSG
+		}
+	    available = {
+			hidden_effect = { always = yes }
+	    }
+	    visible = {
+			has_mission = WSG_army_theoretical_innovation
+	    }
+		cost = 100
+		fire_only_once = no
+		days_re_enable = 90
+		modifier = {
+		}
+		complete_effect = {
+			add_days_mission_timeout  = {
+                mission = WSG_army_theoretical_innovation
+                days = -90
+            }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 10
+				has_war = yes
+			}
+		}
+    }
+
+	WSG_expedited_air_force_theoretical_innovation = {
+		icon = GFX_WSG_decision_category
+		allowed = {
+			original_tag = WSG
+		}
+	    available = {
+			hidden_effect = { always = yes }
+	    }
+	    visible = {
+			has_mission = WSG_air_force_theoretical_innovation
+	    }
+		cost = 100
+		fire_only_once = no
+		days_re_enable = 90
+		modifier = {
+		}
+		complete_effect = {
+			add_days_mission_timeout  = {
+                mission = WSG_air_force_theoretical_innovation
+                days = -90
+            }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 10
+				has_war = yes
+			}
+		}
+    }
+
+	WSG_expedited_naval_theoretical_innovation = {
+		icon = GFX_WSG_decision_category
+		allowed = {
+			original_tag = WSG
+		}
+	    available = {
+			hidden_effect = { always = yes }
+	    }
+	    visible = {
+			has_mission = WSG_naval_theoretical_innovation
+	    }
+		cost = 100
+		fire_only_once = no
+		days_re_enable = 90
+		modifier = {
+		}
+		complete_effect = {
+			add_days_mission_timeout  = {
+                mission = WSG_naval_theoretical_innovation
+                days = -90
+            }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 10
+				has_war = yes
+			}
+		}
+    }
+}
+
 WSG_debug_decision_category = {
 	WSG_add_power_balance_value_10 = {
 		allowed = {

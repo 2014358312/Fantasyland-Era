@@ -4242,7 +4242,7 @@ focus_tree = {
 		id = WSG_general_administration_of_war
 		icon = GFX_focus_generic_league_of_nations
 		relative_position_id = WSG_offspring_of_the_ancients
-		x = 14
+		x = 15
 		y = 1
 		cost = 5
 		available = {
@@ -4331,8 +4331,8 @@ focus_tree = {
 		id = WSG_army_theoretical_innovation_I
 		icon = GFX_goal_generic_army_doctrines
 		relative_position_id = WSG_between_floating_worlds
-		x = 3
-		y = 2
+		x = 2
+		y = 1
 		cost = 5
 		available = {
 			#original_tag = WSG
@@ -4343,6 +4343,7 @@ focus_tree = {
 				remove_idea =  WSG_outdated_army_theory03
 			}
 			army_experience = 50
+			activate_mission = WSG_army_theoretical_innovation
 		}
 		ai_will_do = {
 			factor = 3
@@ -4352,32 +4353,25 @@ focus_tree = {
 			}
 		}
         prerequisite = {
-			focus = WSG_rebuilding_the_army_system
-			focus = WSG_rebuilding_the_command_system
+			focus = WSG_between_floating_worlds
 		}
 	}
 
 	focus = {
-		id = WSG_army_theoretical_innovation_II
+		id = WSG_shipborne_combat_tactics
 		icon = GFX_goal_generic_army_doctrines
 		relative_position_id = WSG_army_theoretical_innovation_I
-		x = 0
+		x = 1
 		y = 1
 		cost = 5
 		available = {
-			#original_tag = WSG
+			has_idea = WSG_outdated_army_theory06
 		}
 		completion_reward = {
 			swap_ideas = {
-				add_idea =  WSG_outdated_army_theory05
-				remove_idea =  WSG_outdated_army_theory04
+				add_idea = WSG_shipborne_combat_tactics
+				remove_idea = WSG_outdated_army_theory06
 			}
-			add_doctrine_cost_reduction = {
-		        name = WSG_army_theoretical_innovation_II
-		        cost_reduction = 0.5
-		        uses = 1
-		        category = land_doctrine
-	        }
 		}
 		ai_will_do = {
 			factor = 3
@@ -4392,67 +4386,10 @@ focus_tree = {
 	}
 
 	focus = {
-		id = WSG_army_theoretical_innovation_III
-		icon = GFX_goal_generic_army_doctrines
-		relative_position_id = WSG_army_theoretical_innovation_II
-		x = 0
-		y = 1
-		cost = 5
-		available = {
-			#original_tag = WSG
-		}
-		completion_reward = {
-			swap_ideas = {
-				add_idea =  WSG_outdated_army_theory06
-				remove_idea =  WSG_outdated_army_theory05
-			}
-			army_experience = 50
-		}
-		ai_will_do = {
-			factor = 3
-			modifier = {
-				factor = 4
-				has_war = yes
-			}
-		}
-        prerequisite = {
-			focus = WSG_army_theoretical_innovation_II
-		}
-	}
-
-	focus = {
-		id = WSG_shipborne_combat_tactics
-		icon = GFX_goal_generic_army_doctrines
-		relative_position_id = WSG_army_theoretical_innovation_III
-		x = 0
-		y = 1
-		cost = 5
-		available = {
-			#original_tag = WSG
-		}
-		completion_reward = {
-			swap_ideas = {
-				add_idea =  WSG_shipborne_combat_tactics
-				remove_idea =  WSG_outdated_army_theory06
-			}
-		}
-		ai_will_do = {
-			factor = 3
-			modifier = {
-				factor = 4
-				has_war = yes
-			}
-		}
-        prerequisite = {
-			focus = WSG_army_theoretical_innovation_III
-		}
-	}
-
-	focus = {
 		id = WSG_rebuilding_the_command_system
 		icon = GFX_focus_generic_commonwealth_build_infantry
 		relative_position_id = WSG_between_floating_worlds
-		x = -1
+		x = -2
 		y = 1
 		cost = 5
 		available = {
@@ -4486,7 +4423,7 @@ focus_tree = {
 		id = WSG_rebuilding_the_army_system
 		icon = GFX_focus_chi_army_reform
 		relative_position_id = WSG_between_floating_worlds
-		x = 1
+		x = 0
 		y = 1
 		cost = 5
 		available = {
@@ -4520,7 +4457,7 @@ focus_tree = {
 		id = WSG_marine_ship_installation
 		icon = GFX_focus_RAJ_lions_of_the_great_war
 		relative_position_id = WSG_between_floating_worlds
-		x = 0
+		x = -3
 		y = 2
 		cost = 5
 		available = {
@@ -4612,9 +4549,9 @@ focus_tree = {
 	focus = {
 		id = WSG_cross_river_combat
 		icon = GFX_SOV_naval_infantry_ccp_2d_sov_compatibility
-		relative_position_id = WSG_marine_ship_installation
+		relative_position_id = WSG_shipborne_combat_tactics
 		x = -1
-		y = 2
+		y = 1
 		cost = 5
 		available = {
 			#original_tag = WSG
@@ -4633,17 +4570,16 @@ focus_tree = {
 			focus = WSG_cross_sea_operations
 		}
         prerequisite = {
-			focus = WSG_special_warship_equipment
-			focus = WSG_general_naval_equipment
+			focus = WSG_shipborne_combat_tactics
 		}
 	}
 
 	focus = {
 		id = WSG_cross_sea_operations
 		icon = GFX_focus_PER_wether_the_storm
-		relative_position_id = WSG_marine_ship_installation
+		relative_position_id = WSG_shipborne_combat_tactics
 		x = 1
-		y = 2
+		y = 1
 		cost = 5
 		available = {
 			#original_tag = WSG
@@ -4662,17 +4598,16 @@ focus_tree = {
 			focus = WSG_cross_river_combat
 		}
         prerequisite = {
-			focus = WSG_special_warship_equipment
-			focus = WSG_general_naval_equipment
+			focus = WSG_shipborne_combat_tactics
 		}
 	}
 
 	focus = {
 		id = WSG_long_range_supply
 		icon = GFX_focus_generic_truck
-		relative_position_id = WSG_marine_ship_installation
+		relative_position_id = WSG_rebuilding_the_army_system
 		x = -1
-		y = 3
+		y = 1
 		cost = 5
 		available = {
 			#original_tag = WSG
@@ -4691,17 +4626,16 @@ focus_tree = {
 			focus = WSG_efficient_supply
 		}
         prerequisite = {
-			focus = WSG_cross_sea_operations
-			focus = WSG_cross_river_combat
+			focus = WSG_rebuilding_the_army_system
 		}
 	}
 
 	focus = {
 		id = WSG_efficient_supply
 		icon = GFX_focus_generic_railroad
-		relative_position_id = WSG_marine_ship_installation
+		relative_position_id = WSG_rebuilding_the_army_system
 		x = 1
-		y = 3
+		y = 1
 		cost = 5
 		available = {
 			#original_tag = WSG
@@ -4720,15 +4654,14 @@ focus_tree = {
 			focus = WSG_long_range_supply
 		}
         prerequisite = {
-			focus = WSG_cross_sea_operations
-			focus = WSG_cross_river_combat
+			focus = WSG_rebuilding_the_army_system
 		}
 	}
 
 	focus = {
 		id = WSG_army_of_ship_girl_r
 		icon = GFX_focus_ARG_the_war_machine
-		relative_position_id = WSG_marine_ship_installation
+		relative_position_id = WSG_between_floating_worlds
 		x = 0
 		y = 4
 		cost = 5
@@ -4777,11 +4710,16 @@ focus_tree = {
 			}
 		}
         prerequisite = {
-			focus = WSG_shipborne_combat_tactics
+			focus = WSG_cross_river_combat
+			focus = WSG_cross_sea_operations
 		}
         prerequisite = {
 			focus = WSG_long_range_supply
 			focus = WSG_efficient_supply
+		}
+        prerequisite = {
+			focus = WSG_special_warship_equipment
+			focus = WSG_general_naval_equipment
 		}
 	}
 
@@ -4789,7 +4727,7 @@ focus_tree = {
 		id = WSG_below_the_overarching_sky
 		icon = GFX_goal_generic_air_fighter2
 		relative_position_id = WSG_general_administration_of_war
-		x = -5
+		x = -8
 		y = 1
 		cost = 2
 		available = {
@@ -4849,7 +4787,7 @@ focus_tree = {
 		id = WSG_air_combat_auxiliary_ship_installation
 		icon = GFX_focus_generic_cas_aircraft
 		relative_position_id = WSG_below_the_overarching_sky
-		x = 0
+		x = 2
 		y = 1
 		cost = 5
 		available = {
@@ -4873,12 +4811,12 @@ focus_tree = {
 	focus = {
 		id = WSG_ship_mounted_technical_equipment
 		icon = GFX_focus_generic_multi_role_aircraft
-		relative_position_id = WSG_air_combat_auxiliary_ship_installation
+		relative_position_id = WSG_below_the_overarching_sky
 		x = 0
 		y = 1
 		cost = 5
 		available = {
-			#original_tag = WSG
+			has_completed_focus = WSG_air_combat_auxiliary_ship_installation
 		}
 		completion_reward = {
 			swap_ideas = {
@@ -4894,7 +4832,7 @@ focus_tree = {
 			}
 		}
         prerequisite = {
-			focus = WSG_air_combat_auxiliary_ship_installation
+			focus = WSG_below_the_overarching_sky
 		}
 	}
 
@@ -4902,7 +4840,7 @@ focus_tree = {
 		id = WSG_air_combat_ship_girl
 		icon = GFX_focus_ICE_hrafninn_flygur
 		relative_position_id = WSG_ship_mounted_technical_equipment
-		x = 0
+		x = 1
 		y = 1
 		cost = 5
 		available = {
@@ -4924,13 +4862,16 @@ focus_tree = {
         prerequisite = {
 			focus = WSG_ship_mounted_technical_equipment
 		}
+        prerequisite = {
+			focus = WSG_air_combat_auxiliary_ship_installation
+		}
 	}
 
 	focus = {
 		id = WSG_near_earth_support
 		icon = GFX_focus_generic_tank_air_support
 		relative_position_id = WSG_air_combat_ship_girl
-		x = -2
+		x = -3
 		y = 1
 		cost = 5
 		available = {
@@ -4962,7 +4903,7 @@ focus_tree = {
 		id = WSG_specialized_aerial_combat
 		icon = GFX_goal_generic_air_fighter
 		relative_position_id = WSG_air_combat_ship_girl
-		x = 0
+		x = -1
 		y = 1
 		cost = 5
 		available = {
@@ -4994,7 +4935,7 @@ focus_tree = {
 		id = WSG_long_range_bombing
 		icon = GFX_focus_generic_long_range_aircraft
 		relative_position_id = WSG_air_combat_ship_girl
-		x = 2
+		x = 1
 		y = 1
 		cost = 5
 		available = {
@@ -5026,7 +4967,7 @@ focus_tree = {
 		id = WSG_air_force_theoretical_innovation_I
 		icon = GFX_goal_generic_air_doctrine
 		relative_position_id = WSG_below_the_overarching_sky
-		x = -4
+		x = -2
 		y = 1
 		cost = 5
 		available = {
@@ -5038,6 +4979,7 @@ focus_tree = {
 				remove_idea =  WSG_outdated_air_force03
 			}
 			air_experience = 50
+			activate_mission = WSG_air_force_theoretical_innovation
 		}
 		ai_will_do = {
 			factor = 2
@@ -5051,78 +4993,16 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = WSG_air_force_theoretical_innovation_II
-		icon = GFX_goal_generic_air_doctrine
-		relative_position_id = WSG_air_force_theoretical_innovation_I
-		x = 0
-		y = 1
-		cost = 5
-		available = {
-			#original_tag = WSG
-		}
-		completion_reward = {
-			swap_ideas = {
-				add_idea =  WSG_outdated_air_force05
-				remove_idea =  WSG_outdated_air_force04
-			}
-			add_doctrine_cost_reduction = {
-		        name = WSG_air_force_theoretical_innovation_II
-		        cost_reduction = 0.5
-		        uses = 1
-		        category = air_doctrine
-	        }
-		}
-		ai_will_do = {
-			factor = 2
-			modifier = {
-				factor = 4
-				has_war = yes
-			}
-		}
-        prerequisite = {
-			focus = WSG_air_force_theoretical_innovation_I
-		}
-	}
-
-	focus = {
-		id = WSG_air_force_theoretical_innovation_III
-		icon = GFX_goal_generic_air_doctrine
-		relative_position_id = WSG_air_force_theoretical_innovation_II
-		x = 0
-		y = 1
-		cost = 5
-		available = {
-			#original_tag = WSG
-		}
-		completion_reward = {
-			swap_ideas = {
-				add_idea =  WSG_outdated_air_force06
-				remove_idea =  WSG_outdated_air_force05
-			}
-			air_experience = 50
-		}
-		ai_will_do = {
-			factor = 2
-			modifier = {
-				factor = 4
-				has_war = yes
-			}
-		}
-        prerequisite = {
-			focus = WSG_air_force_theoretical_innovation_II
-		}
-	}
 
 	focus = {
 		id = WSG_ship_aircraft_integration
 		icon = GFX_goal_generic_air_doctrine
-		relative_position_id = WSG_air_force_theoretical_innovation_III
-		x = 0
+		relative_position_id = WSG_air_force_theoretical_innovation_I
+		x = 1
 		y = 1
 		cost = 5
 		available = {
-			#original_tag = WSG
+			has_idea = WSG_outdated_air_force06
 		}
 		completion_reward = {
 			swap_ideas = {
@@ -5138,7 +5018,7 @@ focus_tree = {
 			}
 		}
         prerequisite = {
-			focus = WSG_air_force_theoretical_innovation_III
+			focus = WSG_air_force_theoretical_innovation_I
 		}
 	}
 
@@ -5219,7 +5099,7 @@ focus_tree = {
 		id = WSG_above_the_byss
 		icon = GFX_goal_generic_navy_battleship
 		relative_position_id = WSG_general_administration_of_war
-		x = 6
+		x = 7
 		y = 1
 		cost = 2
 		available = {
@@ -5293,7 +5173,7 @@ focus_tree = {
 		id = WSG_naval_warfare_ship_equipment
 		icon = GFX_focus_SWE_Vasa_II
 		relative_position_id = WSG_above_the_byss
-		x = 0
+		x = -1
 		y = 1
 		cost = 5
 		available = {
@@ -5318,7 +5198,7 @@ focus_tree = {
 		id = WSG_warships_and_ship_equipment
 		icon = GFX_focus_generic_navy_battleship2
 		relative_position_id = WSG_naval_warfare_ship_equipment
-		x = 0
+		x = -1
 		y = 1
 		cost = 5
 		available = {
@@ -5345,12 +5225,12 @@ focus_tree = {
 	focus = {
 		id = WSG_sea_air_collaboration
 		icon = GFX_focus_GER_graf_zeppelin
-		relative_position_id = WSG_warships_and_ship_equipment
-		x = 0
+		relative_position_id = WSG_naval_warfare_ship_equipment
+		x = 1
 		y = 1
 		cost = 5
 		available = {
-			#original_tag = WSG
+			has_completed_focus = WSG_warships_and_ship_equipment
 		}
 		completion_reward = {
 			swap_ideas = {
@@ -5366,7 +5246,7 @@ focus_tree = {
 			}
 		}
         prerequisite = {
-			focus = WSG_warships_and_ship_equipment
+			focus = WSG_naval_warfare_ship_equipment
 		}
 	}
 
@@ -5399,6 +5279,9 @@ focus_tree = {
         prerequisite = {
 			focus = WSG_sea_air_collaboration
 		}
+        prerequisite = {
+			focus = WSG_warships_and_ship_equipment
+		}
 	}
 
 	focus = {
@@ -5430,13 +5313,16 @@ focus_tree = {
         prerequisite = {
 			focus = WSG_sea_air_collaboration
 		}
+        prerequisite = {
+			focus = WSG_warships_and_ship_equipment
+		}
 	}
 
 	focus = {
 		id = WSG_naval_theoretical_innovation_I
 		icon = GFX_goal_generic_navy_doctrines_tactics
 		relative_position_id = WSG_above_the_byss
-		x = 3
+		x = 1
 		y = 1
 		cost = 5
 		available = {
@@ -5448,6 +5334,7 @@ focus_tree = {
 				remove_idea =  WSG_fading_glory_navy03
 			}
 			navy_experience = 50
+			activate_mission = WSG_naval_theoretical_innovation
 		}
 		ai_will_do = {
 			factor = 2
@@ -5462,26 +5349,20 @@ focus_tree = {
 	}
 
 	focus = {
-		id = WSG_naval_theoretical_innovation_II
+		id = WSG_honor_navy
 		icon = GFX_goal_generic_navy_doctrines_tactics
 		relative_position_id = WSG_naval_theoretical_innovation_I
-		x = 0
+		x = 1
 		y = 1
 		cost = 5
 		available = {
-			#original_tag = WSG
+			has_idea = WSG_fading_glory_navy06
 		}
 		completion_reward = {
 			swap_ideas = {
-				add_idea =  WSG_fading_glory_navy05
-				remove_idea =  WSG_fading_glory_navy04
+				add_idea =  WSG_honor_navy
+				remove_idea = WSG_fading_glory_navy06
 			}
-			add_doctrine_cost_reduction = {
-		        name = WSG_naval_theoretical_innovation_II
-		        cost_reduction = 0.5
-		        uses = 1
-		        category = naval_doctrine
-	        }
 		}
 		ai_will_do = {
 			factor = 2
@@ -5492,63 +5373,6 @@ focus_tree = {
 		}
         prerequisite = {
 			focus = WSG_naval_theoretical_innovation_I
-		}
-	}
-
-	focus = {
-		id = WSG_naval_theoretical_innovation_III
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		relative_position_id = WSG_naval_theoretical_innovation_II
-		x = 0
-		y = 1
-		cost = 5
-		available = {
-			#original_tag = WSG
-		}
-		completion_reward = {
-			swap_ideas = {
-				add_idea =  WSG_fading_glory_navy06
-				remove_idea =  WSG_fading_glory_navy05
-			}
-		    navy_experience = 50
-		}
-		ai_will_do = {
-			factor = 2
-			modifier = {
-				factor = 4
-				has_war = yes
-			}
-		}
-        prerequisite = {
-			focus = WSG_naval_theoretical_innovation_II
-		}
-	}
-
-	focus = {
-		id = WSG_honor_navy
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		relative_position_id = WSG_naval_theoretical_innovation_III
-		x = 0
-		y = 1
-		cost = 5
-		available = {
-			#original_tag = WSG
-		}
-		completion_reward = {
-			swap_ideas = {
-				add_idea =  WSG_honor_navy
-				remove_idea =  WSG_fading_glory_navy06
-			}
-		}
-		ai_will_do = {
-			factor = 2
-			modifier = {
-				factor = 4
-				has_war = yes
-			}
-		}
-        prerequisite = {
-			focus = WSG_naval_theoretical_innovation_III
 		}
 	}
 
@@ -5721,7 +5545,7 @@ focus_tree = {
 			add_timed_idea = { idea = WSG_rancor_and_blood days = 180 }
 			add_days_mission_timeout  = {
                 mission = WSG_deep_sea_invasion
-                days = 45
+                days = 30
             }
 			hidden_effect = {
 				country_event = {
@@ -5762,7 +5586,7 @@ focus_tree = {
 			add_timed_idea = { idea = WSG_hate_propaganda days = 180 }
 			add_days_mission_timeout  = {
                 mission = WSG_ebb_tide
-                days = -360
+                days = -180
             }
 		}
 		ai_will_do = {
@@ -5795,7 +5619,7 @@ focus_tree = {
 			add_timed_idea = { idea = WSG_the_rise_of_militarism days = 360 }
 			add_days_mission_timeout  = {
                 mission = WSG_deep_sea_invasion
-                days = 90
+                days = 45
             }
 		}
 		ai_will_do = {
@@ -5826,7 +5650,7 @@ focus_tree = {
 			add_war_support = 0.10
 			add_days_mission_timeout  = {
                 mission = WSG_ebb_tide
-                days = -360
+                days = -180
             }
 		}
 		ai_will_do = {
@@ -6375,7 +6199,7 @@ focus_tree = {
 			}
 			add_days_mission_timeout  = {
                 mission = WSG_ebb_tide
-                days = -90
+                days = -120
             }
 			add_days_mission_timeout  = {
                 mission = WSG_deep_sea_invasion
@@ -6547,7 +6371,7 @@ focus_tree = {
 			}
 			add_days_mission_timeout  = {
                 mission = WSG_ebb_tide
-                days = -180
+                days = -120
             }
 		}
 		ai_will_do = {
@@ -6572,7 +6396,7 @@ focus_tree = {
 		completion_reward = {
 			add_days_mission_timeout  = {
                 mission = WSG_ebb_tide
-                days = -180
+                days = -120
             }
 			custom_effect_tooltip = WSG_back_on_track_text
 			effect_tooltip ={

@@ -61,6 +61,21 @@ WSG_from_the_deep_sea_category = {
 	}
 }
 
+WSG_theoretical_innovation_category = {
+	icon = GFX_WSG_decision_category
+	priority = 96
+	allowed = {
+		original_tag = WSG
+	}
+	visible = {
+		OR = {
+		    has_completed_focus = WSG_air_force_theoretical_innovation_I
+			has_completed_focus = WSG_army_theoretical_innovation_I
+			has_completed_focus = WSG_naval_theoretical_innovation_I
+		}
+	}
+}
+
 WSG_debug_decision_category = {
 	priority = 200
 	allowed = {
