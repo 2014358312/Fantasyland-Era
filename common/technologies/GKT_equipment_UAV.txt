@@ -14,6 +14,18 @@ technologies = {
 		enable_equipments = {
 			tactical_UAV_equipment_0
 		}
+		enable_equipment_modules = {
+			origin_fairy_skill
+			parachute_fairy_skill
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					tactical_UAV_unlock_tech = 1
+					popup = no
+				}
+			}
+		}
 		path = {
 			leads_to_tech = tactical_UAV1
 			research_cost_coeff = 1
@@ -1344,6 +1356,18 @@ technologies = {
 		}
 		ai_will_do = {
 			factor = 4
+		}
+	}
+	tactical_UAV_unlock_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 975
+		research_cost = 1
+		enable_subunits = {
+			tactical_UAV_unlock
+			battle_fairy_unlock
+			airborne_fairy_unlock
 		}
 	}
 }

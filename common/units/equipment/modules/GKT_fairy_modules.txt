@@ -1,40 +1,26 @@
 equipment_modules = {
-	airborne_fairy_module = {
-		abbreviation = "afm"
-		category = fairy_modification
+	origin_fairy_skill = {
+		abbreviation = "ofs"
+		category = battle_fairy_skill
 		sfx = sfx_ui_sd_module_sonar
-		add_equipment_type = { anti_air }
+		allow_equipment_type = flame
+		xp_cost = 0
+		dismantle_cost_ic  = 1
+		multiply_stats = {
+			build_cost_ic = -0.05
+		}
+	}
+	parachute_fairy_skill = {
+		abbreviation = "afs"
+		category = strategy_fairy_skill
+		sfx = sfx_ui_sd_module_sonar
 		allow_equipment_type = anti_air
 		forbid_equipment_type_exact_match = armor
+		forbid_equipment_type = flame
 		xp_cost = 5
 		dismantle_cost_ic  = 1
 		add_stats = {
 			air_attack = 10
-		}
-	}
-	tactical_UAV_module = {
-		abbreviation = "uav"
-		category = fairy_modification
-		sfx = sfx_ui_sd_module_sonar
-		xp_cost = 5
-		dismantle_cost_ic  = 1
-		add_stats = {
-			soft_attack = 10
-			hard_attack = 10
-			defense = 10
-			breakthrough = 10
-			ap_attack = 10
-			air_attack = 10
-			armor_value = 10
-		}
-	}
-	fairy_generic_adaptivity = {
-		abbreviation = "uav"
-		category = fairy_adaptivity
-		sfx = sfx_ui_sd_module_sonar
-		dismantle_cost_ic  = 1
-		add_stats = {
-			reliability = 0.1
 		}
 	}
 }

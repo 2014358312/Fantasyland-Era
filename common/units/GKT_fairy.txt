@@ -44,10 +44,10 @@ sub_units = {
 			tactical_UAV_equipment
 		}
 		battalion_mult = {
-				category = category_tactical_doll
-				entrenchment = 0.2
-				add = yes
-			}
+			category = category_tactical_doll
+			entrenchment = 0.2
+			add = yes
+		}
 		need = {
 			tactical_UAV_equipment = 25
 		}
@@ -98,6 +98,7 @@ sub_units = {
 
 		type = {
 			infantry
+			flame
 			support
 		}
 		
@@ -625,5 +626,55 @@ sub_units = {
 			tactical_UAV_equipment = 20
 		}
 		same_support_type = signal_company
+	}
+	tactical_UAV_unlock = {
+		abbreviation = "TUU"
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		type = {
+			armor
+			flame
+		}
+		allow_in_army_hq = no
+		allow_in_non_army_hq = no
+		need = {
+			tactical_UAV_equipment = 25
+		}
+	}
+	battle_fairy_unlock = {
+		abbreviation = "BFU"
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		type = {
+			armor
+		}
+		allow_in_army_hq = no
+		allow_in_non_army_hq = no
+		need = {
+			battle_fairy = 25
+		}
+	}
+	airborne_fairy_unlock = {
+		abbreviation = "AFU"
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		type = {
+			armor
+			anti_air
+		}
+		allow_in_army_hq = no
+		allow_in_non_army_hq = no
+		need = {
+			airborne_fairy = 25
+		}
 	}
 }
