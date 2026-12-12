@@ -1,0 +1,303 @@
+focus_tree = {
+	id = FES_focus_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = FES
+		}
+	}
+	default = no
+	continuous_focus_position = {
+		x = 2000
+		y = 2000
+	}
+	focus = {#危机前兆
+		id = FES_focus_omens_of_crisis
+		icon = GFX_goal_unknown
+		cost = 5
+		x = 0
+		y = 0
+		select_effect = {
+			country_event = {
+				id = FES_event.001
+				days = 3
+			}
+		}
+		completion_reward = {
+			effect_tooltip = {
+				country_event = {
+					id = FES_event.001
+				}
+			}
+		}
+	}
+
+	focus = {#帝国代理人
+		id = FES_focus_imperial_agents
+		icon = GFX_goal_unknown
+		cost = 5
+		x = 0
+		y = 1
+		prerequisite = {
+			focus = FES_focus_omens_of_crisis
+		}
+		relative_position_id = FES_focus_omens_of_crisis
+		completion_reward = {
+			country_event = {
+				id = FES_event.004
+				days = 3
+			}
+		}
+	}
+
+	focus = {#帝国技术结晶
+		id = FES_focus_crystallization_of_imperial_technology
+		icon = GFX_goal_unknown
+		cost = 5
+		x = -2
+		y = 1
+		prerequisite = {
+			focus = FES_focus_imperial_agents
+		}
+		relative_position_id = FES_focus_imperial_agents
+		completion_reward = {
+			country_event = {
+				id = FES_event.014
+				days = 3
+			}
+		}
+	}
+
+	focus = {#让群众安分
+		id = FES_focus_pacify_the_masses
+		icon = GFX_goal_unknown
+		cost = 5
+		x = 0
+		y = 1
+		prerequisite = {
+			focus = FES_focus_crystallization_of_imperial_technology
+		}
+		relative_position_id = FES_focus_crystallization_of_imperial_technology
+		completion_reward = {
+			country_event = {
+				id = FES_event.017
+				days = 3
+			}
+		}
+	}
+
+	focus = {#帝国魔法精英
+		id = FES_focus_imperial_magic_elite
+		icon = GFX_goal_unknown
+		cost = 5
+		x = 0
+		y = 1
+		prerequisite = {
+			focus = FES_focus_imperial_agents
+		}
+		relative_position_id = FES_focus_imperial_agents
+		completion_reward = {
+			country_event = {
+				id = FES_event.015
+				days = 3
+			}
+		}
+	}
+
+	focus = {#帝国工程师
+		id = FES_focus_imperial_engineers
+		icon = GFX_goal_unknown
+		cost = 5
+		x = 2
+		y = 1
+		prerequisite = {
+			focus = FES_focus_imperial_agents
+		}
+		relative_position_id = FES_focus_imperial_agents
+		completion_reward = {
+			country_event = {
+				id = FES_event.016
+				days = 3
+			}
+		}
+	}
+
+	focus = {#稳住经济
+		id = FES_focus_stabilize_the_economy
+		icon = GFX_goal_unknown
+		cost = 5
+		x = 0
+		y = 1
+		prerequisite = {
+			focus = FES_focus_imperial_engineers
+		}
+		relative_position_id = FES_focus_imperial_engineers
+		completion_reward = {
+			country_event = {
+				id = FES_event.018
+				days = 3
+			}
+		}
+	}
+
+	focus = {#政治形势报告会
+		id = FES_focus_political_situation_briefing
+		icon = GFX_goal_unknown
+		cost = 5
+		x = 0
+		y = 2
+		prerequisite = {
+			focus = FES_focus_imperial_magic_elite
+		}
+		prerequisite = {
+			focus = FES_focus_pacify_the_masses
+		}
+		prerequisite = {
+			focus = FES_focus_stabilize_the_economy
+		}
+		relative_position_id = FES_focus_imperial_magic_elite
+		completion_reward = {
+			country_event = {
+				id = FES_event.006
+				days = 3
+			}
+		}
+	}
+
+	focus = {#搜捕工会领袖
+		id = FES_focus_round_up_union_leaders
+		icon = GFX_goal_unknown
+		cost = 5
+		x = -2
+		y = 1
+		prerequisite = {
+			focus = FES_focus_political_situation_briefing
+		}
+		relative_position_id = FES_focus_political_situation_briefing
+		completion_reward = {
+			country_event = {
+				id = FES_event.019
+				days = 3
+			}
+		}
+	}
+
+	focus = {#商业管制谈判
+		id = FES_focus_commercial_regulation_negotiations
+		icon = GFX_goal_unknown
+		cost = 5
+		x = 2
+		y = 1
+		prerequisite = {
+			focus = FES_focus_political_situation_briefing
+		}
+		relative_position_id = FES_focus_political_situation_briefing
+		completion_reward = {
+			country_event = {
+				id = FES_event.020
+				days = 3
+			}
+		}
+	}
+
+	focus = {#特别军事法庭
+		id = FES_focus_special_military_tribunal
+		icon = GFX_goal_unknown
+		cost = 5
+		x = 0
+		y = 2
+		prerequisite = {
+			focus = FES_focus_round_up_union_leaders
+		}
+		prerequisite = {
+			focus = FES_focus_commercial_regulation_negotiations
+		}
+		relative_position_id = FES_focus_political_situation_briefing
+		completion_reward = {
+			country_event = {
+				id = FES_event.008
+				days = 3
+			}
+		}
+	}
+
+	focus = {#审核媒体
+		id = FES_focus_censor_the_media
+		icon = GFX_goal_unknown
+		cost = 5
+		x = -1
+		y = 1
+		prerequisite = {
+			focus = FES_focus_special_military_tribunal
+		}
+		relative_position_id = FES_focus_special_military_tribunal
+		completion_reward = {
+			country_event = {
+				id = FES_event.021
+				days = 5
+			}
+			if = {
+				limit = {
+					has_completed_focus = FES_focus_local_development_advisors
+				}
+				hidden_effect = {
+					news_event = {
+						id = FES_new.1
+						days = 7
+					}
+				}
+			}
+		}
+	}
+
+	focus = {#地方发展顾问
+		id = FES_focus_local_development_advisors
+		icon = GFX_goal_unknown
+		cost = 5
+		x = 1
+		y = 1
+		prerequisite = {
+			focus = FES_focus_special_military_tribunal
+		}
+		relative_position_id = FES_focus_special_military_tribunal
+		completion_reward = {
+			country_event = {
+				id = FES_event.022
+				days = 5
+			}
+			if = {
+				limit = {
+					has_completed_focus = FES_focus_censor_the_media
+				}
+				hidden_effect = {
+					news_event = {
+						id = FES_new.1
+						days = 7
+					}
+				}
+			}
+		}
+	}
+
+	focus = {#不满在积蓄
+		id = FES_focus_brewing_discontent
+		icon = GFX_goal_unknown
+		cost = 5
+		x = 0
+		y = 2
+		prerequisite = {
+			focus = FES_focus_censor_the_media
+		}
+		prerequisite = {
+			focus = FES_focus_local_development_advisors
+		}
+		relative_position_id = FES_focus_special_military_tribunal
+		select_effect = {
+
+		}
+		completion_reward = {
+			
+		}
+	}
+}
